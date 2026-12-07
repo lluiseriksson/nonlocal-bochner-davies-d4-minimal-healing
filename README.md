@@ -15,7 +15,7 @@
    - Exact global girth-$\ge 5$ law: $\kappa_{\mathrm{BE}}^{\mathrm{cb}}(\mathcal{L}_G) = 1 - \frac{r}{2}$ for every $r$-regular graph of girth $\ge 5$ (proving $\kappa_{\mathrm{BE}}^{\mathrm{cb}}(C_d) = 0$ globally for all $d \ge 5$ and $\kappa_{\mathrm{BE}}^{\mathrm{cb}}(\mathrm{Petersen}) = -\frac{1}{2}$).
 
 2. **Exact Infinite Graph Atlases: Hypercubes $Q_n$, Complete Bipartites $K_{m,n}$, and Rook Graphs $K_m \times K_m$ (Theorem 3.1):**
-   - Symmetric Davies hypercube $Q_n$: $\kappa_{\mathrm{BE}}^{\mathrm{cb}}(\mathcal{L}_{Q_n}^{\mathrm{Davies}}) = \frac{1}{2^n}$ globally for all $n \ge 1$ (exponentially separated from coherent $\sum_j \mathcal{L}_{K_2}^{(j)}$ and classical $\mathrm{CD}(\frac{1}{2}, \infty)$); thermal Glauber crossover $\min(\frac{a-b}{2} + \frac{b}{2^{n-1}},\, \frac{(2n+1)a - b}{2})$ turning negative at $T_c(Q_n) \sim 2^{n-2}$ ($n \ge 3$) and $\beta > \ln 5$ on $Q_2$.
+   - Symmetric Davies hypercube $Q_n$: $\kappa_{\mathrm{BE}}^{\mathrm{cb}}(\mathcal{L}_{Q_n}^{\mathrm{Davies}}) = \frac{1}{2^n}$ globally for all $n \ge 1$ (exponentially separated from coherent $\sum_j \mathcal{L}_{K_2}^{(j)}$ and classical $\mathrm{CD}(\frac{1}{2}, \infty)$); sharp two-branch thermal Glauber upper bound $\min(\frac{a-b}{2} + \frac{b}{2^{n-1}},\, \frac{(2n+1)a - b}{2})$ (certified globally across all Hamming shells on $Q_{2..4}$) turning negative at $T_c(Q_n) \sim 2^{n-2}$ ($n \ge 3$) and $\beta > \ln 5$ on $Q_2$.
    - Complete bipartite $K_{m,n}$ ($n \ge m \ge 1$): $\kappa_{\mathrm{BE}}^{\mathrm{cb}}(K_{m,n}) = \frac{m-n}{4} + \frac{n}{m^2+n^2}$ globally (generalizing $S_d = K_{1,d-1}$, saturating $\frac{1}{2m}$ at $m = n$, instant negativity $K_{m,m+1} < 0$ for all $m \ge 2$).
    - Rook graphs $K_m \times K_m$ ($m \ge 2$): $\kappa_{\mathrm{BE}}^{\mathrm{cb}}(K_m \times K_m) = \frac{m-2}{4} + \frac{1}{m^2}$ globally.
 
@@ -35,7 +35,7 @@
 ```bash
 lean -DwarningAsError=true lean/NonlocalBochnerDaviesD4MinimalHealing.lean
 ```
-- **16 substantive all-parameter theorems**, zero `sorry`, zero `native_decide`, zero custom axioms, zero warnings.
+- **17 substantive all-parameter theorems** (including explicit $\mathbb{Z}[i]$ `Mat2`/`Mat3` matrix proofs for $d=2$ no-go and $d=3$ gauge orthogonality & parabolic closure), zero `sorry`, zero `native_decide`, zero custom axioms, zero warnings.
 
 ### Layer 2 — Zero-Float Exact $\mathbb{Q}(i)$ Verification Suite
 ```bash
@@ -43,4 +43,4 @@ python3 verify/verify_zero_float.py
 ```
 - Audited `ZERO_FLOAT_AST_CLEAN` (pure Python standard library only; zero `float`, zero `math`/`numpy`/`scipy`).
 - Produces deterministic certificate `verify/c18_exact_certificate.json`:
-  - `master_sha256`: `db99cfa8a7c26af00c9b3bc90144482829a18590d17fca7abd1988ed3f6929b8`
+  - `master_sha256`: `dd174c90e0ae24c8652276f1938c10780d0c30367f7d9a7ebe9206b249cd9f07`

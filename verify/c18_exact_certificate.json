@@ -1,6 +1,6 @@
 {
   "ast_audit": "ZERO_FLOAT_AST_CLEAN",
-  "master_sha256": "db99cfa8a7c26af00c9b3bc90144482829a18590d17fca7abd1988ed3f6929b8",
+  "master_sha256": "dd174c90e0ae24c8652276f1938c10780d0c30367f7d9a7ebe9206b249cd9f07",
   "suites": {
     "suite1_bsm_and_girth5": {
       "C_5": {
@@ -59,6 +59,20 @@
           ]
         ],
         "offdiag_min": "3/2"
+      },
+      "nonreversible_directed_K3_27x27_choi_match": {
+        "all_w_bsm_match": true,
+        "choi_27x27_inertia_above_min": [
+          23,
+          3,
+          1
+        ],
+        "choi_27x27_inertia_at_exact_min": [
+          23,
+          4,
+          0
+        ],
+        "kappa_exact_global": "-12203/900"
       },
       "thermal_P4_all_w_exact_bsm_match": [
         true,
@@ -387,6 +401,7 @@
             "13/1000",
             "15/1000"
           ],
+          "gauge_orth_exact": true,
           "inertia_0_at_minus1e5": [
             18,
             3,

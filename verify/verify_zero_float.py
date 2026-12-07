@@ -15,9 +15,10 @@ Suites:
            & Thermal Glauber Q_2, Q_3, Q_4 global exact certification across all Hamming shells.
   Suite 3: Complete Bipartite K_{m,n} (symmetric & thermal) and Rook Graphs K_m x K_m (m = 2..5)
            global exact rational certificates.
-  Suite 4: D_4 Root-System Contact Graph (24 vertices, 8-regular, 96 edges) — exact 47x47 Cartan
-           block match to 8x8 Q_3 Bose-Mesner matrix 192*M^(0)(D_4), exact global kappa = 19/24,
-           plus A_3 Cuboctahedron (1/4 < 1/3 ceiling) and Octahedron K_{2,2,2} (2/3).
+  Suite 4: D_4 Root-System Contact Graph (24 vertices, 8-regular, 96 edges) — exact 46x46 shifted
+           quotient Cartan block (47D weight-e_0 modulo I_24 otimes e_0) match to 8x8 Q_3 Bose-Mesner
+           matrix 192*M^(0)(D_4), exact global kappa = 19/24, plus A_3 Cuboctahedron (1/4 < 1/3)
+           and Octahedron K_{2,2,2} (2/3).
   Suite 5: Minimal Dimension d_min = 3 Irreducibly Coherent Positive Healing — full 27x27 Q(i)
            Sylvester LDL^dagger certificates for 5-jump & 4-jump qutrit families (orth = 0,
            kappa(0) = kappa(-H) = -infty, kappa(+H) > +1.98 at (2,4,4)) + d=2 8x8 No-Go audit.
@@ -552,14 +553,14 @@ def build_bsm_exact(n_verts, R, w):
 
 
 def offdiag_1x1_min_exact(n_verts, R):
-    """Exact minimum of all active 1x1 off-diagonal blocks kappa_{(a,b,c)} over Fraction."""
+    """Exact minimum of all active 1x1 off-diagonal blocks kappa_{(a,b,c)} (r_{cb} > 0) over Fraction."""
     D = [sum(R[i]) for i in range(n_verts)]
     best = None
     for b in range(n_verts):
         for c in range(n_verts):
-            if b != c and R[b][c] > 0:
-                tri = sum(R[b][k] * R[k][c] for k in range(n_verts) if k != b and k != c)
-                extra = tri / (F2 * R[b][c])
+            if b != c and R[c][b] > 0:
+                tri = sum(R[c][k] * R[k][b] for k in range(n_verts) if k != b and k != c)
+                extra = tri / (F2 * R[c][b])
                 for a in range(n_verts):
                     if a != b:
                         val = (F2 * D[a] + D[b] - D[c]) / F2 + extra
@@ -697,6 +698,54 @@ def main():
         assert b1_full == b1_bsm and S_full == S_bsm, f"BSM mismatch on P_4 w={w}"
         p4_matches.append(True)
     s1["thermal_P4_all_w_exact_bsm_match"] = p4_matches
+
+    # 1a-bis. Non-reversible directed 3-cycle WITH triangles (d=3, perfect squares so sqrt(r_ij) in Q!):
+    #   r_{01}=1/4, r_{02}=1/9, r_{10}=4, r_{12}=9, r_{20}=16, r_{21}=25
+    #   End-to-end exact check of Theorem 2.1(b) (BSM + corrected r_{cb} 1x1 formula) against FULL 27x27 Q(i) Choi!
+    R_nr3 = [
+        [F0, Fraction(1, 4), Fraction(1, 9)],
+        [Fraction(4, 1), F0, Fraction(9, 1)],
+        [Fraction(16, 1), Fraction(25, 1), F0],
+    ]
+    nr3_sqrt = [
+        [F0, Fraction(1, 2), Fraction(1, 3)],
+        [Fraction(2, 1), F0, Fraction(3, 1)],
+        [Fraction(4, 1), Fraction(5, 1), F0],
+    ]
+    L_nr3 = []
+    for i in range(3):
+        for j in range(3):
+            if i != j:
+                M_ij = qi_mat_zero(3)
+                M_ij[j][i] = QI(nr3_sqrt[i][j], F0)
+                L_nr3.append(M_ij)
+    # Match full 4x4 Cartan Schur vs BSM at ALL w=0,1,2:
+    for w in range(3):
+        B1_n, B2_n, _ = build_full_cartan_weight_ew_exact(3, R_nr3, w)
+        S_nf, b1_nf = exact_schur_from_cartan(B1_n, B2_n)
+        S_nb, b1_nb = build_bsm_exact(3, R_nr3, w)
+        assert b1_nf == b1_nb and S_nf == S_nb
+    od_nr3 = offdiag_1x1_min_exact(3, R_nr3)
+    assert od_nr3 == Fraction(-12203, 900)
+    # Check that ALL three BSM blocks are >= od_nr3, so od_nr3 = -12203/900 is the EXACT global minimum!
+    for w in range(3):
+        S_nb, b1_nb = build_bsm_exact(3, R_nr3, w)
+        certify_bsm_lower_bound(S_nb, b1_nb, od_nr3)
+    # Verify against FULL 27x27 Q(i) GKSL Choi (Q1, Q2): Q2 - (-12203/900)*Q1 >= 0 with n_neg==0 AND upper bound fails!
+    Q1_nr3, Q2_nr3 = build_gksl_Q1_Q2_qi(3, L_nr3, qi_mat_zero(3))
+    M_nr3_ex = [[Q2_nr3[i][j] - Q1_nr3[i][j] * od_nr3 for j in range(27)] for i in range(27)]
+    in_nr3_ex = qi_hermitian_inertia(M_nr3_ex)
+    assert in_nr3_ex[2] == 0
+    # Verify strictly above od_nr3 fails PSD (proving od_nr3 = -12203/900 is exact, NOT -4411/324!)
+    M_nr3_hi = [[Q2_nr3[i][j] - Q1_nr3[i][j] * (od_nr3 + Fraction(1, 1000)) for j in range(27)] for i in range(27)]
+    in_nr3_hi = qi_hermitian_inertia(M_nr3_hi)
+    assert in_nr3_hi[2] >= 1
+    s1["nonreversible_directed_K3_27x27_choi_match"] = {
+        "all_w_bsm_match": True,
+        "kappa_exact_global": str(od_nr3),
+        "choi_27x27_inertia_at_exact_min": list(in_nr3_ex),
+        "choi_27x27_inertia_above_min": list(in_nr3_hi),
+    }
 
     # 1b. Girth >= 5 cycles C_5, C_6, C_7: full Cartan match + exact global kappa = 0
     for d in [5, 6, 7]:
@@ -1005,11 +1054,18 @@ def main():
     H4 = qi_mat_zero(3)
     H4[2][0] = QI(F0, eps4 / F2)
     H4[0][2] = QI(F0, -eps4 / F2)
+    for La in Ls4:
+        Ld = qi_mat_dag(La)
+        G_re = qi_mat_add(Ld, La)
+        G_im = [[(Ld[i][j] - La[i][j]) * ZI_UNIT for j in range(3)] for i in range(3)]
+        assert qi_trace(qi_mat_mul(H4, G_re)).is_zero()
+        assert qi_trace(qi_mat_mul(H4, G_im)).is_zero()
     Q1_4, Q2_4 = build_gksl_Q1_Q2_qi(3, Ls4, H4)
     br_4 = certify_qi_bracket(Q1_4, Q2_4, Fraction(13, 1000), Fraction(15, 1000))
     Q1_40, Q2_40 = build_gksl_Q1_Q2_qi(3, Ls4, qi_mat_zero(3))
     in_40 = certify_qi_neg_infinity(Q1_40, Q2_40)
     s5["d3_4jump"]["eps_1_2"] = {
+        "gauge_orth_exact": True,
         "bracket_plus_H": ["13/1000", "15/1000"],
         "inertia_plus_H": br_4,
         "inertia_0_at_minus1e5": in_40,
