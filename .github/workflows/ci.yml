@@ -1,0 +1,35 @@
+name: CI — Lean 4.36.0 & Zero-Float Exact Verification
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lean4-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Verify Lean 4.36.0 (Init-only, zero warnings, zero sorry/axiom/native_decide)
+        run: |
+          lean --version
+          lean -DwarningAsError=true lean/NonlocalBochnerDaviesD4MinimalHealing.lean
+          python3 -c "import re, pathlib; s=pathlib.Path('lean/NonlocalBochnerDaviesD4MinimalHealing.lean').read_text(); s=re.sub(r'/-.*?-/', '', s, flags=re.S); s=re.sub(r'--.*', '', s); m=re.findall(r'\b(sorry|axiom|native_decide)\b', s); assert not m, f'Forbidden Lean keyword in code: {m}'; print('LEAN_ZERO_SORRY_CLEAN')"
+
+  zero-float-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run AST-audited zero-float Q(i) verification suite & check determinism
+        run: |
+          python3 verify/verify_zero_float.py
+          git diff --exit-code verify/c18_exact_certificate.json

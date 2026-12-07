@@ -1,0 +1,500 @@
+{
+  "ast_audit": "ZERO_FLOAT_AST_CLEAN",
+  "master_sha256": "db99cfa8a7c26af00c9b3bc90144482829a18590d17fca7abd1988ed3f6929b8",
+  "suites": {
+    "suite1_bsm_and_girth5": {
+      "C_5": {
+        "bsm_match": true,
+        "inertia_at_0": [
+          1,
+          1,
+          0
+        ],
+        "kappa_exact": "0",
+        "offdiag_min": "1"
+      },
+      "C_6": {
+        "bsm_match": true,
+        "inertia_at_0": [
+          1,
+          1,
+          0
+        ],
+        "kappa_exact": "0",
+        "offdiag_min": "1"
+      },
+      "C_7": {
+        "bsm_match": true,
+        "inertia_at_0": [
+          1,
+          1,
+          0
+        ],
+        "kappa_exact": "0",
+        "offdiag_min": "1"
+      },
+      "Petersen": {
+        "bsm_match": true,
+        "inertia_at_min": [
+          1,
+          2,
+          0
+        ],
+        "kappa_exact": "-1/2",
+        "matrix_10M0": [
+          [
+            -3,
+            2,
+            2
+          ],
+          [
+            2,
+            -3,
+            2
+          ],
+          [
+            2,
+            2,
+            -3
+          ]
+        ],
+        "offdiag_min": "3/2"
+      },
+      "thermal_P4_all_w_exact_bsm_match": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "suite2_hypercubes_Qn": {
+      "symmetric": {
+        "Q_1": {
+          "N": 2,
+          "full_cartan_match": true,
+          "inertia_at_min": [
+            0,
+            1,
+            0
+          ],
+          "kappa_exact": "1/2",
+          "offdiag_min": "1/2"
+        },
+        "Q_2": {
+          "N": 4,
+          "full_cartan_match": true,
+          "inertia_at_min": [
+            1,
+            1,
+            0
+          ],
+          "kappa_exact": "1/4",
+          "offdiag_min": "1"
+        },
+        "Q_3": {
+          "N": 8,
+          "full_cartan_match": true,
+          "inertia_at_min": [
+            2,
+            1,
+            0
+          ],
+          "kappa_exact": "1/8",
+          "offdiag_min": "3/2"
+        },
+        "Q_4": {
+          "N": 16,
+          "full_cartan_match": true,
+          "inertia_at_min": [
+            3,
+            1,
+            0
+          ],
+          "kappa_exact": "1/16",
+          "offdiag_min": "2"
+        },
+        "Q_5": {
+          "N": 32,
+          "full_cartan_match": false,
+          "inertia_at_min": [
+            4,
+            1,
+            0
+          ],
+          "kappa_exact": "1/32",
+          "offdiag_min": "5/2"
+        }
+      },
+      "thermal": {
+        "Q_2_1_10_9_10": {
+          "all_shells_certified": true,
+          "dominant_branch": "1x1_coherence",
+          "inertia_w0": [
+            1,
+            1,
+            0
+          ],
+          "kappa_1x1_exact": "-1/5",
+          "kappa_exact_global": "-1/5",
+          "kappa_w0_exact": "1/20"
+        },
+        "Q_2_1_4_3_4": {
+          "all_shells_certified": true,
+          "dominant_branch": "w0_nonlocal",
+          "inertia_w0": [
+            1,
+            1,
+            0
+          ],
+          "kappa_1x1_exact": "1/4",
+          "kappa_exact_global": "1/8",
+          "kappa_w0_exact": "1/8"
+        },
+        "Q_3_1_10_9_10": {
+          "all_shells_certified": true,
+          "dominant_branch": "w0_nonlocal",
+          "inertia_w0": [
+            2,
+            1,
+            0
+          ],
+          "kappa_1x1_exact": "-1/10",
+          "kappa_exact_global": "-7/40",
+          "kappa_w0_exact": "-7/40"
+        },
+        "Q_3_1_4_3_4": {
+          "all_shells_certified": true,
+          "dominant_branch": "w0_nonlocal",
+          "inertia_w0": [
+            2,
+            1,
+            0
+          ],
+          "kappa_1x1_exact": "1/2",
+          "kappa_exact_global": "-1/16",
+          "kappa_w0_exact": "-1/16"
+        },
+        "Q_4_1_10_9_10": {
+          "all_shells_certified": true,
+          "dominant_branch": "w0_nonlocal",
+          "inertia_w0": [
+            3,
+            1,
+            0
+          ],
+          "kappa_1x1_exact": "0",
+          "kappa_exact_global": "-23/80",
+          "kappa_w0_exact": "-23/80"
+        },
+        "Q_4_1_4_3_4": {
+          "all_shells_certified": true,
+          "dominant_branch": "w0_nonlocal",
+          "inertia_w0": [
+            3,
+            1,
+            0
+          ],
+          "kappa_1x1_exact": "3/4",
+          "kappa_exact_global": "-5/32",
+          "kappa_w0_exact": "-5/32"
+        }
+      }
+    },
+    "suite3_bipartite_and_rook": {
+      "bipartite": {
+        "K_2_2": {
+          "full_cartan_match": true,
+          "inertia_B": [
+            1,
+            1,
+            0
+          ],
+          "kappa_exact": "1/4",
+          "offdiag_min": "1"
+        },
+        "K_2_3": {
+          "full_cartan_match": true,
+          "inertia_B": [
+            1,
+            1,
+            0
+          ],
+          "kappa_exact": "-1/52",
+          "offdiag_min": "3/4"
+        },
+        "K_2_4": {
+          "full_cartan_match": true,
+          "inertia_B": [
+            1,
+            1,
+            0
+          ],
+          "kappa_exact": "-3/10",
+          "offdiag_min": "1/2"
+        },
+        "K_3_3": {
+          "full_cartan_match": true,
+          "inertia_B": [
+            2,
+            1,
+            0
+          ],
+          "kappa_exact": "1/6",
+          "offdiag_min": "3/2"
+        },
+        "K_3_4": {
+          "full_cartan_match": true,
+          "inertia_B": [
+            2,
+            1,
+            0
+          ],
+          "kappa_exact": "-9/100",
+          "offdiag_min": "5/4"
+        },
+        "K_4_4": {
+          "full_cartan_match": true,
+          "inertia_B": [
+            3,
+            1,
+            0
+          ],
+          "kappa_exact": "1/8",
+          "offdiag_min": "2"
+        },
+        "K_4_5": {
+          "full_cartan_match": false,
+          "inertia_B": [
+            3,
+            1,
+            0
+          ],
+          "kappa_exact": "-21/164",
+          "offdiag_min": "7/4"
+        }
+      },
+      "rook": {
+        "K_2xK_2": {
+          "full_cartan_match": true,
+          "inertia_at_min": [
+            1,
+            1,
+            0
+          ],
+          "kappa_exact": "1/4",
+          "offdiag_min": "1"
+        },
+        "K_3xK_3": {
+          "full_cartan_match": true,
+          "inertia_at_min": [
+            3,
+            1,
+            0
+          ],
+          "kappa_exact": "13/36",
+          "offdiag_min": "9/4"
+        },
+        "K_4xK_4": {
+          "full_cartan_match": false,
+          "inertia_at_min": [
+            5,
+            1,
+            0
+          ],
+          "kappa_exact": "9/16",
+          "offdiag_min": "7/2"
+        },
+        "K_5xK_5": {
+          "full_cartan_match": false,
+          "inertia_at_min": [
+            7,
+            1,
+            0
+          ],
+          "kappa_exact": "79/100",
+          "offdiag_min": "19/4"
+        }
+      }
+    },
+    "suite4_d4_and_root_atlas": {
+      "A3_cuboctahedron": {
+        "full_cartan_match": true,
+        "inertia_at_1_4": [
+          3,
+          1,
+          0
+        ],
+        "kappa_exact_global": "1/4",
+        "offdiag_1x1_min": "9/4",
+        "universal_ceiling": "1/3"
+      },
+      "D4_root_contact_graph": {
+        "bose_mesner_192_entries": [
+          -215,
+          25,
+          73,
+          649
+        ],
+        "edges": 96,
+        "full_46x46_cartan_match": true,
+        "inertia_at_19_24": [
+          7,
+          1,
+          0
+        ],
+        "kappa_exact_global": "19/24",
+        "offdiag_1x1_min": "19/4",
+        "vertices": 24
+      },
+      "Octahedron_K222": {
+        "full_cartan_match": true,
+        "inertia_at_2_3": [
+          3,
+          1,
+          0
+        ],
+        "kappa_exact_global": "2/3",
+        "offdiag_1x1_min": "5/2"
+      }
+    },
+    "suite5_d3_minimal_healing_and_d2_nogo": {
+      "d2_nogo": {
+        "H_0": {
+          "inertia_at_minus1e5": [
+            2,
+            4,
+            2
+          ]
+        },
+        "H_perp": {
+          "inertia_at_minus1e5": [
+            2,
+            4,
+            2
+          ]
+        },
+        "H_y_half": {
+          "inertia_at_minus1e5": [
+            2,
+            4,
+            2
+          ]
+        }
+      },
+      "d3_4jump": {
+        "eps_1_2": {
+          "bracket_plus_H": [
+            "13/1000",
+            "15/1000"
+          ],
+          "inertia_0_at_minus1e5": [
+            18,
+            3,
+            6
+          ],
+          "inertia_plus_H": {
+            "in_hi": [
+              17,
+              9,
+              1
+            ],
+            "in_lo": [
+              18,
+              9,
+              0
+            ]
+          }
+        }
+      },
+      "d3_5jump": {
+        "eps_1": {
+          "bracket_plus_H": [
+            "12/25",
+            "49/100"
+          ],
+          "gauge_orth_exact": true,
+          "inertia_0_at_minus1e5": [
+            18,
+            3,
+            6
+          ],
+          "inertia_minus_H_at_minus1e5": [
+            18,
+            3,
+            6
+          ],
+          "inertia_plus_H": {
+            "in_hi": [
+              17,
+              9,
+              1
+            ],
+            "in_lo": [
+              18,
+              9,
+              0
+            ]
+          }
+        },
+        "eps_1/2": {
+          "bracket_plus_H": [
+            "11/100",
+            "3/25"
+          ],
+          "gauge_orth_exact": true,
+          "inertia_0_at_minus1e5": [
+            18,
+            3,
+            6
+          ],
+          "inertia_minus_H_at_minus1e5": [
+            18,
+            3,
+            6
+          ],
+          "inertia_plus_H": {
+            "in_hi": [
+              17,
+              9,
+              1
+            ],
+            "in_lo": [
+              18,
+              9,
+              0
+            ]
+          }
+        },
+        "eps_2": {
+          "bracket_plus_H": [
+            "99/50",
+            "199/100"
+          ],
+          "gauge_orth_exact": true,
+          "inertia_0_at_minus1e5": [
+            18,
+            3,
+            6
+          ],
+          "inertia_minus_H_at_minus1e5": [
+            18,
+            3,
+            6
+          ],
+          "inertia_plus_H": {
+            "in_hi": [
+              17,
+              9,
+              1
+            ],
+            "in_lo": [
+              18,
+              9,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

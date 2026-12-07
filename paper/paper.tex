@@ -1,0 +1,499 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+
+\geometry{a4paper, left=2.55cm, right=2.4cm, top=2.45cm, bottom=2.45cm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\BE}{\mathrm{BE}}
+\newcommand{\CD}{\mathrm{CD}}
+\newcommand{\EM}{\mathrm{EM}}
+\newcommand{\Gl}{\mathrm{Gl}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\gauge}{\mathrm{gauge}}
+\newcommand{\heal}{\mathrm{heal}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{\textbf{The Nonlocal Quantum Bochner--Sherman--Morrison Formula for Davies Graphs, Exponential Hypercube Collapse, Exact $D_4$ Root-System Curvature, and Minimal Dimension $d_{\min} = 3$ for Irreducibly Coherent Positive Healing}}
+
+\author{Lluis Eriksson\\[3pt]
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four exact structural theorems for the complete Bakry--\'Emery Ricci curvature $\kappa_{\BE}^{\cb}(\mathcal{L})$ of finite-dimensional quantum Markov semigroups, unifying the graph geometry of diagonal-basis Davies generators with the minimal Hilbert-space dimension required for irreducibly coherent Hamiltonian healing. First (Theorem~\ref{thm:bsm_master}), for an \emph{arbitrary} strongly connected weighted directed Davies graph $G = (V, R)$ on $d = |V|$ vertices ($r_{ij} > 0 \iff r_{ji} > 0$), we prove that exact Sherman--Morrison elimination of all $d - 1$ off-diagonal coherence modes and exact diagonal elimination of all non-neighbor $2$-hop modes collapses each $(2d-1)\times(2d-1)$ Cartan weight-$e_w$ generalized eigenvalue problem \emph{exactly} to a $d_w \times d_w$ matrix $M^{(w)}$ on $\R^{N(w)}$ carrying an irreducible nonlocal rank-$1$ penalty governed by the global harmonic squared-degree invariant $\Phi(G) := \sum_{x \in V} S_x^{-1}$ ($S_x := \sum_{y \neq x} r_{xy} r_{yx}$). For every $r$-regular simple graph ($a = b = \frac{1}{2}$) with average triangles per edge $\bar T_w$, this yields the universal nonlocal ceiling $\kappa_{\BE}^{\cb}(\mathcal{L}_G) \le \min_w (\frac{\bar T_w}{4} + \frac{1}{|V(G)|})$ (forcing $\kappa_{\BE}^{\cb}(\mathcal{L}_G) \le \frac{1}{|V(G)|} \to 0$ on \emph{every} growing family of triangle-free regular graphs), together with the exact global girth-$\ge 5$ law $\kappa_{\BE}^{\cb}(\mathcal{L}_G) = 1 - \frac{r}{2}$ for every $r$-regular graph of girth $\ge 5$ (upgrading $\kappa_{\BE}^{\cb}(C_d) = 0$ globally for all $d \ge 5$, proving $\kappa_{\BE}^{\cb}(\mathrm{Petersen}) = -\frac{1}{2}$, and proving linear negative divergence on high-girth $r$-regular expanders). Second (Theorem~\ref{thm:hypercube_bipartite_rook}), we solve three canonical infinite graph families globally in closed form: (i)~the incoherent-edge Davies hypercube $Q_n$ collapses exponentially as $\kappa_{\BE}^{\cb}(\mathcal{L}_{Q_n}^{\mathrm{Davies}}) = \frac{1}{2^n} = \frac{1}{|V(Q_n)|}$ for every $n \ge 1$ (versus constant $\frac{1}{2}$ for the coherent tensor product $\sum_j \mathcal{L}_{K_2}^{(j)}$ and classical $\CD(\frac{1}{2}, \infty)$), while its thermal Glauber lifting obeys the exact two-branch crossover $\min\bigl(\frac{a-b}{2} + \frac{b}{2^{n-1}},\, \frac{(2n+1)a - b}{2}\bigr)$ (crossing at $a/b = \frac{1}{n 2^{n-1}}$, turning negative at exponentially high temperature $T_c(Q_n) \sim 2^{n-2}$ for $n \ge 3$ and at $\beta > \ln 5$ even on $Q_2 = C_4$); (ii)~complete bipartite graphs satisfy $\kappa_{\BE}^{\cb}(\mathcal{L}_{K_{m,n}}) = \frac{m - n}{4} + \frac{n}{m^2 + n^2}$ for all $n \ge m \ge 1$ (generalizing the star law $S_d = K_{1,d-1}$ of \texttt{ARR-2026-6MT5W3ZHWR807SHW}, saturating $\frac{1}{2m}$ at $m = n$, and turning strictly negative under any single-vertex imbalance $K_{m,m+1}$ for all $m \ge 2$); and (iii)~rook graphs $K_m \times K_m$ saturate the universal triangle ceiling at $\kappa_{\BE}^{\cb}(\mathcal{L}_{K_m \times K_m}) = \frac{m-2}{4} + \frac{1}{m^2}$ for all $m \ge 2$. Third (Theorem~\ref{thm:d4_root_atlas}), motivated by $D_4$ lattice Yang--Mills renormalization-group blocking, we prove via the Bose--Mesner algebra of the $3$-cube $Q_3$ that the $24$-vertex, $8$-regular $D_4$ root-system contact graph has exact $1 + 3 + 3 + 1$ Krawtchouk spectrum $\{\frac{19}{24}, \frac{7}{4}(\times 3), \frac{19}{4}(\times 3), \frac{27}{4}\}$ and global curvature $\kappa_{\BE}^{\cb}(\mathcal{L}_{D_4}) = \frac{19}{24} = \frac{3}{4} + \frac{1}{24}$, contrasted against the octahedron $K_{2,2,2}$ ($\frac{2}{3}$, saturating) and the $A_3$ cuboctahedron ($\frac{1}{4} < \frac{1}{3}$, strictly violating ceiling saturation). Fourth (Theorem~\ref{thm:minimal_dim_healing}), resolving Open Problem~2 of \texttt{ARR-2026-6MT5W3ZHWR807SHW}, we prove the exact minimal dimension $d_{\min} = 3$ for irreducibly coherent positive Hamiltonian healing: in $d = 2$, irreducible healing is impossible for \emph{any} number $m \ge 1$ of jumps (and for single-jump dissipators not even gauge-reducible healing exists), whereas in $d = 3$ we construct explicit $5$-jump and $4$-jump qutrit families with $H_{\heal} = \frac{\varepsilon}{2}i(E_{20} - E_{02}) \perp_{\mathrm{HS}} \mathcal{H}_{\gauge}(\mathcal{L})$, $\kappa_{\BE}^{\cb}(\mathcal{L}_0) = \kappa_{\BE}^{\cb}(\mathcal{L}_{-H_{\heal}}) = -\infty$, and arbitrarily large positive curvature $\kappa_{\BE}^{\cb}(\mathcal{L}_{+H_{\heal}}) > M > 0$. All core algebraic identities, Krawtchouk spectra, and $d = 2$ no-go proofs are machine-checked in standalone zero-Mathlib Lean~4.36.0 (16 theorems, \texttt{-DwarningAsError=true}, zero \texttt{sorry}) paired with an AST-audited zero-float $\Q(i)$ verification suite (5 suites, full $46\times 46$ $D_4$ Cartan and full $27\times 27$ $\Q(i)$ qutrit certificates).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The complete Bakry--\'Emery Ricci curvature $\kappa_{\BE}^{\cb}(\mathcal{L})$ of a finite-dimensional quantum Markov semigroup (QMS) $P_t = e^{t\mathcal{L}}$ on $M_d(\C)$---defined as the largest $\kappa \in \R$ such that the second carr\'e du champ $\Gamma_2(X, X) := \frac{1}{2}(\mathcal{L}(\Gamma(X, X)) - \Gamma(\mathcal{L}(X), X) - \Gamma(X, \mathcal{L}(X)))$ satisfies $\Gamma_2 \ge \kappa \Gamma$ completely on $M_d(\C) \otimes M_n(\C)$ for all $n \ge 1$---governs dimension-free complete modified logarithmic Sobolev inequalities (CMLSI), rapid mixing, and quantum Wasserstein contraction \cite{BakryEmery1985,CarlenMaas2017,GaoJungeLaRacuente2020,WirthZhang2021,BrannanGaoJunge2022}. In \cite{ErikssonC16} (\texttt{ARR-2026-6SB2173Z9888AVC0}) and \cite{ErikssonC17} (\texttt{ARR-2026-6MT5W3ZHWR807SHW}), extending the self-adjoint commutator-closure framework of \cite{ErikssonC15}, two striking quantum phenomena were uncovered:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Irreducibly coherent positive Hamiltonian healing:} For a general non-Hermitian GKSL generator $\mathcal{L}(X) = i[H, X] + \sum_{a=1}^m (L_a^* X L_a - \frac{1}{2}\{L_a^* L_a, X\})$ with effective Hamiltonian $K := \frac{1}{2}\sum_{a=1}^m L_a^* L_a + iH$ and ordered degree-$2$ jump span $\mathcal{S}_2(\mathcal{L}) := \spanop_{\C}\{I_d, L_b, L_b L_c\}$, one has $\kappa_{\BE}^{\cb}(\mathcal{L}) > -\infty \iff [K, L_a] \in \mathcal{S}_2(\mathcal{L})$ for all $a$. Moreover, in \cite{ErikssonC17} an explicit $4$-dimensional, $4$-jump dissipator with $\kappa_{\BE}^{\cb}(\mathcal{L}_0) = -\infty$ was healed to arbitrarily large strictly positive curvature by an irreducibly coherent Hamiltonian $H_{\heal} \perp_{\mathrm{HS}} \mathcal{H}_{\gauge}(\mathcal{L})$, leaving open the exact minimal Hilbert-space dimension $d_{\min}$ (Open Problem~2 of \cite{ErikssonC17}: does $d = 3$ suffice, and is $d = 2$ obstructed?).
+  \item \emph{Quantum--classical curvature separation on Davies graphs:} For diagonal-basis Davies generators $\mathcal{L}_R(X) = \sum_{i \neq j} r_{ij}(E_{ij} X E_{ji} - \frac{1}{2}\{E_{ii}, X\})$ on sparse graphs, \cite{ErikssonC17} uncovered an exact dimensional phase transition on nearest-neighbor paths $P_d$ (turning strictly negative for all $d \ge 7$ even at infinite temperature $r_{ij} = \frac{1}{2} A_{ij}$, despite classical $\CD(0, \infty)$) and unbounded linear divergence $-\frac{d}{4}$ on star trees $S_d$. However, the underlying structural reason \emph{why} quantum coherence forces global dimension-dependent penalties on classical Markov chains remained hidden inside $(2d - 1)\times(2d - 1)$ Cartan weight blocks.
+\end{enumerate}
+
+In this paper we uncover that exact structural mechanism and resolve both problems in full generality:
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{The Nonlocal Quantum Bochner--Sherman--Morrison Formula (Section~\ref{sec:bsm}):} Eliminating all $d - 1$ off-diagonal coherence modes $\tilde u_j$ in a shifted quotient basis reveals that their block in $4B_2^{(w)}$ is \emph{identically diagonal plus rank-$1$} for \emph{every} weighted directed graph $G = (V, R)$, while the non-neighbor diagonal block is \emph{identically diagonal}. Applying exact Sherman--Morrison inversion and $2$-hop Schur elimination collapses the entire $(2d-1)\times(2d-1)$ problem to a $d_w \times d_w$ neighborhood matrix $M^{(w)}$ carrying an irreducible nonlocal rank-$1$ penalty controlled by the global harmonic squared-degree sum $\Phi(G) = \sum_{x \in V} S_x^{-1}$ (Theorem~\ref{thm:bsm_master}). Two immediate consequences follow in a few lines of algebra: a universal nonlocal ceiling $\kappa_{\BE}^{\cb}(\mathcal{L}_G) \le \min_w(\frac{\bar T_w}{4} + \frac{1}{|V(G)|})$ forcing $\le |V(G)|^{-1} \to 0$ on \emph{every} triangle-free regular graph (Corollary~\ref{cor:regular_ceiling}), and the exact global girth-$\ge 5$ law $\kappa_{\BE}^{\cb}(\mathcal{L}_G) = 1 - \frac{r}{2}$ for every $r$-regular graph of girth $\ge 5$ (Corollary~\ref{cor:girth5}), which upgrades $\kappa_{\BE}^{\cb}(C_d) = 0$ to all $d \ge 5$ and proves $\kappa_{\BE}^{\cb}(\mathrm{Petersen}) = -\frac{1}{2}$.
+  \item \textbf{Exact Infinite Graph Atlases: Hypercubes $Q_n$, Bipartites $K_{m,n}$, and Rook Graphs $K_m \times K_m$ (Section~\ref{sec:atlases}):} The Bochner--Sherman--Morrison formula reduces three canonical infinite graph families to $1$-line eigenvalue computations (Theorem~\ref{thm:hypercube_bipartite_rook}): exponential collapse $\kappa_{\BE}^{\cb}(\mathcal{L}_{Q_n}^{\mathrm{Davies}}) = \frac{1}{2^n}$ (plus an exact two-branch thermal Glauber crossover turning negative at $T_c(Q_n) \sim 2^{n-2}$ for $n \ge 3$ and at $\beta > \ln 5$ on $Q_2$), the global bipartite law $\kappa_{\BE}^{\cb}(K_{m,n}) = \frac{m-n}{4} + \frac{n}{m^2+n^2}$ showing instant single-vertex imbalance collapse $K_{m,m+1} < 0$ for all $m \ge 2$, and global ceiling saturation $\kappa_{\BE}^{\cb}(K_m \times K_m) = \frac{m-2}{4} + \frac{1}{m^2}$ on rook graphs.
+  \item \textbf{Exact $D_4$ Root-System Contact Graph Curvature and Yang--Mills $D_4$ Bridge (Section~\ref{sec:d4_atlas}):} For the $24$-vertex, $8$-regular $D_4$ root-system contact graph ($T = 3$ triangles per edge, whose $W(F_4)$-symmetric lattice geometry underlies recent $O(a^4)$-improved Yang--Mills renormalization-group blocking \cite{ErikssonD4RG,ErikssonD4WF4}), the neighborhood $N(w)$ is isomorphic to the $3$-cube $Q_3$ and $192 M^{(0)}(D_4)$ lies exactly in the Bose--Mesner algebra of $Q_3$. Its Krawtchouk transform yields the exact $1+3+3+1$ spectrum $\{\frac{19}{24}, \frac{7}{4}(\times 3), \frac{19}{4}(\times 3), \frac{27}{4}\}$ and global curvature $\kappa_{\BE}^{\cb}(\mathcal{L}_{D_4}) = \frac{19}{24}$ across all $24^3 = 13{,}824$ dimensions (Theorem~\ref{thm:d4_root_atlas}), sharply contrasted with the $A_3$ cuboctahedron ($\frac{1}{4} < \frac{1}{3}$) and the octahedron $K_{2,2,2}$ ($\frac{2}{3}$).
+  \item \textbf{Exact Minimal Dimension $d_{\min} = 3$ for Irreducibly Coherent Positive Healing (Section~\ref{sec:minimal_dim}):} Resolving Open Problem~2 of \cite{ErikssonC17} completely, we prove that irreducibly coherent Hamiltonian healing is impossible in $d = 2$ for \emph{any} number $m \ge 1$ of jumps (with an even stronger universal no-go ruling out even gauge-reducible healing for single-jump qubit dissipators), and construct explicit $d = 3$ (qutrit) $5$-jump and $4$-jump families whose gauge-orthogonal Hamiltonian $H_{\heal} = \frac{\varepsilon}{2}i(E_{20} - E_{02})$ cancels the row-$2$ parabolic obstruction to produce arbitrarily large positive complete curvature $\kappa_{\BE}^{\cb}(\mathcal{L}_{+H_{\heal}}) > M > 0$ (Theorem~\ref{thm:minimal_dim_healing}).
+\end{itemize}
+
+Table~\ref{tab:verification_boundary} summarizes the exact verification boundary across analytical proofs, Layer-1 standalone Lean~4.36.0 (16 theorems), and Layer-2 zero-float $\Q(i)$ verification (5 suites).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Verification boundary across analytical proofs (including Appendix~\ref{app:bsm_derivation}), Layer-1 standalone Lean~4.36.0 (\texttt{Init}-only, 16 theorems, \texttt{-DwarningAsError=true}), and Layer-2 zero-float $\Q(i)$ verification (5 suites).}
+\label{tab:verification_boundary}
+\begin{tabular}{@{}p{2.9cm}p{4.4cm}p{3.9cm}p{3.3cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Analytical Proof in Paper} & \textbf{Layer-1 Lean~4 (16 Thms)} & \textbf{Layer-2 Zero-Float $\Q(i)$} \\
+\midrule
+Thm~\ref{thm:bsm_master}, Cor.~\ref{cor:regular_ceiling}--\ref{cor:girth5} (BSM \& Girth $\ge 5$) & Full shifted-basis derivation (App.~\ref{app:bsm_derivation}); all-$G$ SM + $2$-hop Schur; all-$(r,d)$ girth $\ge 5$ proof & Thms~1--3: SM identity, regular ceiling row-sum, all-$(r,d)$ girth $\ge 5$ dominance & Suite~1: full Cartan match ($P_4$ thermal, $C_{5..7}$, Petersen); exact $C_{5..7}=0$, Petersen $=-\frac{1}{2}$ \\
+\addlinespace[2pt]
+Thm~\ref{thm:hypercube_bipartite_rook}(a)--(b) (Hypercubes $Q_n$) & Global all-$n$ symmetric $M^{(w)}(Q_n) = I_n - \frac{1-2^{-n}}{n}J_n$; exact two-branch thermal crossover & Thms~4--5: all-$n$ $Q_n$ symmetric spectrum; all-$(n,a,b)$ thermal $w=0^n$ \& $1\times 1$ crossover & Suite~2: $Q_{1..5}$ global exact ($\frac{1}{2}..\frac{1}{32}$); thermal $Q_{2..4}$ global across all shells \& $1\times 1$ \\
+\addlinespace[2pt]
+Thm~\ref{thm:hypercube_bipartite_rook}(c)--(d) ($K_{m,n}$ \& $K_m \times K_m$) & Global all-$(m,n)$ $K_{m,n}$ proof; all-$m$ $K_m \times K_m$ $3$-sector spectrum & Thms~6--9: thermal $K_{m,n}$, global symmetric min, $K_{m,m+1} < 0$ ($m\ge 2$), all-$m$ $K_m \times K_m$ & Suite~3: exact global $\Q$ certificates for $7$ $K_{m,n}$ pairs \& $K_{2..5} \times K_{2..5}$ \\
+\addlinespace[2pt]
+Thm~\ref{thm:d4_root_atlas} ($D_4$, $A_3$, $K_{2,2,2}$) & Exact $N(w) \cong Q_3$ Bose--Mesner derivation ($192 M^{(0)}$) \& Krawtchouk spectrum & Thms~10--11: exact $D_4$ $192 M^{(0)}$ entries \& Krawtchouk eigs; $A_3$ Walsh--Hadamard \& Petersen & Suite~4: full $46\times 46$ $D_4$ Cartan match to $8\times 8$ BSM, exact $\frac{19}{24}$; $A_3=\frac{1}{4}$, $K_{2,2,2}=\frac{2}{3}$ \\
+\addlinespace[2pt]
+Thm~\ref{thm:minimal_dim_healing} ($d_{\min} = 3$ Healing) & Complete $4$-case $d = 2$ no-go ($\forall m \ge 1$); $d = 3$ parabolic $\mathcal{P}_3 = \mathcal{S}_2$ cancellation & Thms~12--16: $d=2$ single-jump \& rank-$2$ no-go; $d=3$ gauge orth., parabolic closure, scaling $>M$ & Suite~5: full $27\times 27$ $\Q(i)$ $LDL^\dagger$ brackets for $5$-jump ($\ge 1.98$) \& $4$-jump; $8\times 8$ $d=2$ audit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Universal Nonlocal Quantum Bochner--Sherman--Morrison Formula}
+\label{sec:bsm}
+
+Let $G = (V, R)$ be a strongly connected weighted directed graph on $V = \{0, \dots, d-1\}$ ($d \ge 2$) with nonnegative transition rates $r_{ij} \ge 0$ ($r_{ii} = 0$) satisfying the support-symmetry condition $r_{ij} > 0 \iff r_{ji} > 0$. Its Heisenberg diagonal-basis Davies Lindbladian on $M_d(\C)$ is generated by jump operators $L_{ij} = \sqrt{r_{ij}}\, E_{ji}$ ($E_{ji} = |j\rangle\langle i|$, so $L_{ij}^* X L_{ij} = r_{ij} E_{ij} X E_{ji}$):
+\begin{equation}
+\label{eq:davies_def}
+  \mathcal{L}_R(X) \;=\; \sum_{i \neq j} r_{ij}\left(E_{ij} X E_{ji} - \frac{1}{2}\{E_{ii}, X\}\right).
+\end{equation}
+For each vertex $x \in V$, denote its outgoing rate $D_x := \sum_{y \neq x} r_{xy} > 0$, its neighborhood $N(x) := \{y \in V : r_{xy} > 0\}$ of degree $d_x := |N(x)| \ge 1$, its $2$-hop sphere $S_2(x) := \{k \in V \setminus (\{x\} \cup N(x)) : \exists j \in N(x),\, r_{jk} > 0\}$, its symmetric squared edge conductances $s_{xy} := r_{xy} r_{yx}$, and its squared vertex degree $S_x := \sum_{y \neq x} s_{xy} > 0$. We define the \emph{global harmonic squared-degree invariant} of $G$:
+\begin{equation}
+\label{eq:global_phi}
+  \Phi(G) \;:=\; \sum_{x \in V} \frac{1}{S_x} \;>\; 0.
+\end{equation}
+
+Recall from \cite[Section~6]{ErikssonC16} and \cite[Section~4]{ErikssonC17} that $U(1)^d$ symmetry splits the Choi Hilbert space $\mathcal{V}_d = M_d(\C) \otimes \C^d$ orthogonally into:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $d(d-1)^2$ one-dimensional off-diagonal sectors $E_{ab}\otimes e_c$ ($a \neq b$, $c \neq b$), where active edges ($r_{bc} > 0$) yield
+  \begin{equation}
+  \label{eq:offdiag_1x1}
+    \kappa_{(a,b,c)}(G) \;=\; \frac{2 D_a + D_b - D_c}{2} + \frac{1}{2 r_{bc}} \sum_{k \notin \{b, c\}} r_{bk} r_{kc},
+  \end{equation}
+  while inactive pairs ($r_{bc} = 0$) have $Q_1 = 0$ and $Q_2 = \frac{1}{4}\sum_{k \notin \{b,c\}} r_{bk} r_{kc} \ge 0$; and
+  \item $d$ weight-$e_w$ blocks ($w \in V$) of dimension $2d - 1$, spanned modulo the trivial nullvector $I_d \otimes e_w \in \ker Q_1 \cap \ker Q_2$ by the $2(d - 1)$ shifted basis vectors
+  \begin{equation}
+  \label{eq:shifted_basis}
+    \tilde u_j \;:=\; E_{wj} \otimes e_j - E_{ww} \otimes e_w,
+    \qquad
+    v_j \;:=\; E_{jj} \otimes e_w
+    \qquad (j \in V \setminus \{w\}).
+  \end{equation}
+\end{itemize}
+Evaluating $4\Gamma$ and $4\Gamma_2$ in the basis \eqref{eq:shifted_basis} reveals an extraordinary universal factorization.
+
+\begin{theorem}[Universal Nonlocal Quantum Bochner--Sherman--Morrison Reduction]
+\label{thm:bsm_master}
+Let $G = (V, R)$ be any strongly connected weighted directed Davies graph ($r_{ij} > 0 \iff r_{ji} > 0$) on $d \ge 2$ vertices, and fix $w \in V$. In the shifted quotient basis $(\tilde u_j, v_j)_{j \neq w}$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact block structure:} The matrix $4 B_1^{(w)} = \diag(0, \dots, 0;\; 2 r_{wj})$ is purely diagonal (active exclusively on $\{v_j : j \in N(w)\}$), and $4 B_2^{(w)}$ has exact block entries:
+  \begin{align}
+    4 B_2^{(w)}[\tilde u_j, \tilde u_k] &= S_w + \delta_{jk} S_j,
+    \qquad
+    4 B_2^{(w)}[\tilde u_j, v_k] = 2 s_{wk}, \label{eq:bsm_u_block}\\
+    4 B_2^{(w)}[v_j, v_j] &= 2 r_{wj}^2 - r_{wj} D_w + 3 r_{wj} D_j + \sum_{x \in N(w) \setminus \{j\}} r_{wx} r_{xj}, \label{eq:bsm_v_diag}\\
+    4 B_2^{(w)}[v_j, v_k] &= 2\bigl(r_{wj} r_{wk} - r_{wj} r_{jk} - r_{wk} r_{kj}\bigr) \qquad (j \neq k). \label{eq:bsm_v_off}
+  \end{align}
+  In particular, the non-neighbor subblock $\{v_k : k \notin N(w)\}$ is \emph{identically diagonal} with entries $4 B_2^{(w)}[v_k, v_k] = \sum_{j \in N(w)} r_{wj} r_{jk} \ge 0$ (strictly positive on $S_2(w)$ and zero at graph distance $\ge 3$) and vanishes identically against $\tilde u$.
+  \item \emph{Exact $d_w \times d_w$ reduced curvature matrix:} Exact Sherman--Morrison elimination of all $d - 1$ coherence modes $\tilde u_j$ together with exact diagonal elimination of all $2$-hop modes $v_k$ ($k \in S_2(w)$) reduces the weight-$e_w$ minimum generalized eigenvalue identically to $\kappa^{(w)}(G) = \lambda_{\min}(M^{(w)})$, where $M^{(w)} := (2 D_{r_w})^{-1/2}\,(4 S_{\eff}^{(w)})\,(2 D_{r_w})^{-1/2}$ ($D_{r_w} := \diag(r_{wj})_{j \in N(w)}$) and
+  \begin{equation}
+  \label{eq:bsm_master_eq}
+    4 S_{\eff}^{(w)}
+    \;=\; 4 B_{2, NN}^{(w)}
+    \;-\; \sum_{k \in S_2(w)} \frac{4}{\sum_{j \in N(w)} r_{wj} r_{jk}}\, q_k q_k^T
+    \;-\; \frac{4}{S_w}\left(1 - \frac{1}{S_w \Phi(G)}\right) s_w s_w^T
+  \end{equation}
+  on $\R^{N(w)}$, with $(q_k)_j := r_{wj} r_{jk}$ and $(s_w)_j := s_{wj} = r_{wj} r_{jw}$. Globally,
+  \[
+    \kappa_{\BE}^{\cb}(\mathcal{L}_R) \;=\; \min\Bigl(\min_{w \in V} \lambda_{\min}(M^{(w)}),\; \min_{r_{bc} > 0,\, a \neq b} \kappa_{(a,b,c)}(G)\Bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct expansion of $4\Gamma$ and $4\Gamma_2$ from \eqref{eq:davies_def} on the shifted basis \eqref{eq:shifted_basis} yields \eqref{eq:bsm_u_block}--\eqref{eq:bsm_v_off} verbatim (full step-by-step evaluation is given in Appendix~\ref{app:bsm_derivation}, and verified entrywise over $\Q$ against direct Choi evaluation across all graphs in Suites~1--4). Because $r_{wk} = 0$ for every non-neighbor $k \notin N(w)$, \eqref{eq:bsm_u_block} gives $4B_2[\tilde u_j, v_k] = 0$, \eqref{eq:bsm_v_off} gives $4B_2[v_k, v_{k'}] = 0$ for distinct non-neighbors $k \neq k'$, and $4B_2[v_k, v_j] = -2 r_{wj} r_{jk}$ for $j \in N(w)$. Thus the active $\ker(B_1^{(w)})$ block splits orthogonally into:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item the strictly positive-definite diagonal-plus-rank-$1$ coherence block $M_{\tilde u\tilde u} = \diag(S_j)_{j \neq w} + S_w \mathbf{1}\mathbf{1}^T$ (with cross-block $2\mathbf{1} s_w^T$ supported solely on $N(w)$); and
+  \item the strictly positive-definite diagonal $2$-hop block $\diag\bigl(\sum_{j \in N(w)} r_{wj} r_{jk}\bigr)_{k \in S_2(w)}$ (with cross-block $-2 q_k$ on $N(w)$), while vertices at distance $\ge 3$ lie in $\ker B_1^{(w)} \cap \ker B_2^{(w)}$.
+\end{enumerate}
+By Sherman--Morrison inversion with $\Sigma_w := \sum_{j \neq w} S_j^{-1} = \Phi(G) - S_w^{-1}$ (Lean~4 Theorem~1),
+\[
+  \mathbf{1}^T \bigl(\diag(S_j)_{j \neq w} + S_w \mathbf{1}\mathbf{1}^T\bigr)^{-1} \mathbf{1}
+  \;=\; \frac{\Sigma_w}{1 + S_w \Sigma_w}
+  \;=\; \frac{\Phi(G) - S_w^{-1}}{S_w \Phi(G)}
+  \;=\; \frac{1}{S_w}\left(1 - \frac{1}{S_w \Phi(G)}\right).
+\]
+Subtracting $(2\mathbf{1} s_w^T)^T M_{\tilde u\tilde u}^{-1} (2\mathbf{1} s_w^T)$ and the diagonal $2$-hop Schur terms yields \eqref{eq:bsm_master_eq} identically.
+\end{proof}
+
+Specializing Theorem~\ref{thm:bsm_master} to an unweighted symmetric simple graph ($r_{ij} = \frac{1}{2} A_{ij}$, so $2 r_{wj} = 1$, $s_{wj} = \frac{1}{4}$, $S_x = \frac{d_x}{4}$) immediately gives $M^{(w)} = M_{\loc}^{(w)} - \frac{1}{d_w}\bigl(1 - \frac{1}{d_w \sum_{x \in V} d_x^{-1}}\bigr) J_{d_w}$, where $J_{d_w} = \mathbf{1}\mathbf{1}^T$ and
+\begin{equation}
+\label{eq:sym_bsm}
+\begin{aligned}
+  M_{\loc}^{(w)}
+  &\;=\; \diag\!\left(1 - \frac{d_w - 1}{4} + \frac{3(d_j - 1)}{4} + \frac{T_{wj}}{4}\right)
+  + \frac{1}{2}\bigl(J_{d_w} - I_{d_w}\bigr) - A_{N(w)} \\
+  &\qquad - \sum_{k \in S_2(w)} \frac{1}{m_2(w, k)}\, \mathbf{1}_{N_w(k)}\mathbf{1}_{N_w(k)}^T,
+\end{aligned}
+\end{equation}
+with $T_{wj} := |N(w) \cap N(j)|$ the number of triangles on edge $\{w, j\}$, $A_{N(w)}$ the adjacency matrix of the induced subgraph on $N(w)$, $N_w(k) := N(w) \cap N(k)$, and $m_2(w, k) := |N_w(k)| \ge 1$. Two universal corollaries follow at once.
+
+\begin{corollary}[Universal Nonlocal Quantum Ceiling for Regular Graphs]
+\label{cor:regular_ceiling}
+Let $G = (V, E)$ be any connected $r$-regular simple graph on $d = |V|$ vertices ($r_{ij} = \frac{1}{2} A_{ij}$), and let $\bar T_w := \frac{1}{r}\sum_{j \in N(w)} T_{wj}$ be the average number of triangles per edge incident to $w$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+  \item For every $j \in N(w)$, the $j$-th row sum of $M^{(w)}$ equals $\frac{T_{wj}}{4} + \frac{1}{d}$ (Lean~4 Theorem~2). Hence
+  \begin{equation}
+  \label{eq:regular_ceiling}
+    \kappa_{\BE}^{\cb}(\mathcal{L}_G)
+    \;\le\; \min_{w \in V}\left(\frac{\bar T_w}{4} + \frac{1}{|V(G)|}\right).
+  \end{equation}
+  \item If $T_{wj} \equiv T$ is constant across $j \in N(w)$, then $\mathbf{1}_{N(w)}$ is an \emph{exact eigenvector} of $M^{(w)}$ with eigenvalue $\frac{T}{4} + \frac{1}{d}$, and $\kappa^{(w)}(G) = \frac{T}{4} + \frac{1}{d}$ if and only if $\lambda_{\min}\bigl(M_{\loc}^{(w)}|_{\mathbf{1}^\perp}\bigr) \ge \frac{T}{4} + \frac{1}{d}$.
+  \item \emph{Universal triangle-free collapse:} For \emph{every} triangle-free $r$-regular simple graph $G$,
+  \begin{equation}
+  \label{eq:triangle_free_collapse}
+    \kappa_{\BE}^{\cb}(\mathcal{L}_G) \;\le\; \frac{1}{|V(G)|} \;\longrightarrow\; 0 \qquad (|V(G)| \to \infty).
+  \end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $r$-regular $G$, $d_x = r$ for all $x$, so $d_w \sum_x d_x^{-1} = d$, and the nonlocal Sherman--Morrison term is $-\frac{1}{r}(1 - \frac{1}{d}) J_r$, whose row sum is $-(1 - \frac{1}{d})$. On row $j \in N(w)$ of \eqref{eq:sym_bsm}, the diagonal entry is $1 + \frac{r-1}{2} + \frac{T_{wj}}{4}$, the off-diagonal sum of $\frac{1}{2}(J_r - I_r) - A_{N(w)}$ is $\frac{r-1}{2} - T_{wj}$, and the $2$-hop sum over $k \in S_2(w)$ incident to $j$ contributes $-\sum_{k \in S_2(w) \cap N(j)} \frac{m_2(w, k)}{m_2(w, k)} = -(r - 1 - T_{wj})$ (every edge out of $j$ not returning to $w$ or staying inside $N(w)$ enters $S_2(w)$). Summing yields $(1 + \frac{r-1}{2} + \frac{T_{wj}}{4}) + (\frac{r-1}{2} - T_{wj}) - (r - 1 - T_{wj}) - (1 - \frac{1}{d}) = \frac{T_{wj}}{4} + \frac{1}{d}$ (Lean~4 Theorem~2). Evaluating the Rayleigh quotient on $\mathbf{1}_{N(w)}$ gives (a), and setting $T_{wj} \equiv T$ (resp.\ $T = 0$) gives (b) and (c).
+\end{proof}
+
+\begin{corollary}[Exact Global Law for All Regular Graphs of Girth $\ge 5$]
+\label{cor:girth5}
+Let $G$ be \emph{any} connected $r$-regular simple graph ($r \ge 2$) of girth $\ge 5$ on $d = |V|$ vertices ($r_{ij} = \frac{1}{2} A_{ij}$). Then at every vertex $w \in V$,
+\begin{equation}
+\label{eq:girth5_matrix}
+  M^{(w)}(G) \;=\; \left(1 - \frac{r}{2}\right) I_r \;+\; \left(\frac{1}{2} - \frac{1}{r} + \frac{1}{rd}\right) J_r,
+\end{equation}
+with exact eigenvalues $\frac{1}{d}$ (on $\mathbf{1}$) and $1 - \frac{r}{2}$ (multiplicity $r - 1$ on $\mathbf{1}^\perp$). Globally across all $d^3$ dimensions (Lean~4 Theorem~3),
+\begin{equation}
+\label{eq:girth5_exact}
+  \kappa_{\BE}^{\cb}(\mathcal{L}_G) \;=\; 1 - \frac{r}{2} \qquad (\forall\, r \ge 2,\;\forall\, d \ge 5).
+\end{equation}
+In particular:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+  \item Every cycle $C_d$ ($r = 2$, $d \ge 5$) satisfies $\kappa_{\BE}^{\cb}(\mathcal{L}_{C_d}) = 0$ identically (upgrading the $d = 5..8$ certification of \cite{ErikssonC17} to global equality for all $d \ge 5$).
+  \item Every cubic graph of girth $\ge 5$ (including the $10$-vertex Petersen graph, where $10 M^{(0)} = -5 I_3 + 2 J_3$, Suite~1) satisfies $\kappa_{\BE}^{\cb}(\mathcal{L}_G) = -\frac{1}{2}$, and every $r$-regular Ramanujan expander of girth $\ge 5$ satisfies $\kappa_{\BE}^{\cb}(\mathcal{L}_G) = 1 - \frac{r}{2} \to -\infty$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Because $\mathrm{girth}(G) \ge 5$, $G$ has no $3$-cycles ($T_{wj} = 0$, $A_{N(w)} = 0$) and no $4$-cycles ($m_2(w, k) = 1$ for every $k \in S_2(w)$). Each $j \in N(w)$ has $r - 1$ disjoint neighbors in $S_2(w)$, so the $2$-hop subtraction in \eqref{eq:sym_bsm} equals $(r - 1) I_r$. Thus $M^{(w)} = (1 + \frac{r-1}{2} - \frac{1}{2} - (r-1)) I_r + (\frac{1}{2} - \frac{1}{r}(1 - \frac{1}{d})) J_r$, giving \eqref{eq:girth5_matrix}. Every active $1\times 1$ block \eqref{eq:offdiag_1x1} has $\kappa_{(a,b,c)} = \frac{r}{2} > 1 - \frac{r}{2}$, and $\frac{1}{d} > 0 \ge 1 - \frac{r}{2}$ for all $r \ge 2$ (Lean~4 Theorem~3), proving \eqref{eq:girth5_exact}.
+\end{proof}
+
+\section{Exact Infinite Graph Atlases: Hypercubes $Q_n$, Complete Bipartites $K_{m,n}$, and Rook Graphs $K_m \times K_m$}
+\label{sec:atlases}
+
+Theorem~\ref{thm:bsm_master} yields exact, closed-form global solutions for three canonical infinite graph families that exhibit dramatically different quantum Ricci behaviors.
+
+\begin{theorem}[Exact Curvature of Hypercubes $Q_n$, Complete Bipartites $K_{m,n}$, and Rook Graphs $K_m \times K_m$]
+\label{thm:hypercube_bipartite_rook}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Exponential dimensional collapse of symmetric Davies hypercubes $Q_n$:} For every $n \ge 1$ ($|V(Q_n)| = 2^n$, $r_{ij} = \frac{1}{2} A_{ij}$), one has $M_{\loc}^{(w)}(Q_n) = I_n$ and $M^{(w)}(Q_n) = I_n - \frac{1 - 2^{-n}}{n} J_n$ at every vertex $w \in \{0, 1\}^n$, yielding globally across all $8^n$ dimensions (Lean~4 Theorem~4; Suite~2 for $n = 1..5$):
+  \begin{equation}
+  \label{eq:qn_symmetric}
+    \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_{Q_n}^{\mathrm{Davies}}\bigr) \;=\; \frac{1}{2^n} \;=\; \frac{1}{|V(Q_n)|}
+    \qquad (\forall\, n \ge 1),
+  \end{equation}
+  exponentially separated from both the coherent tensor-product Lindbladian $\sum_{j=1}^n \mathcal{L}_{K_2}^{(j)}$ ($\kappa_{\BE}^{\cb} = \frac{1}{2}$) and classical $\CD(\frac{1}{2}, \infty) / \kappa_{\EM}(Q_n) = \frac{1}{2}$ \cite{ErbarMaas2012}.
+  \item \emph{Exact two-branch thermal Glauber crossover on $Q_n(a, b)$:} For Hamming-weight Glauber rates ($r_{xy} = a$ if $|y| = |x| + 1$, $r_{yx} = b$ if $|y| = |x| - 1$, $0 < a \le b$), at the ground vertex $w = 0^n$ the exact spectrum of $M^{(0^n)}(Q_n; a, b)$ is $\bigl\{\frac{a + 3b}{2}\,(\times(n-1)),\; \frac{a - b}{2} + \frac{b}{2^{n-1}}\,(\times 1)\bigr\}$, while the minimum $1\times 1$ off-diagonal coherence eigenvalue equals $\kappa_{1\times 1}(Q_n; a, b) = \frac{(2n + 1)a - b}{2}$ (attained at $a_{\mathrm{idx}} = 0^n$ on any upward edge $h \to h+1$, $h \ge 1$). Hence for every $n \ge 2$ and $0 < a \le b$ (Lean~4 Theorem~5; global equality certified across all Hamming shells for $Q_2, Q_3, Q_4$ in Suite~2):
+  \begin{equation}
+  \label{eq:qn_thermal}
+    \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_{Q_n}^{\Gl}(a, b)\bigr)
+    \;\le\; \min\!\left(\frac{a - b}{2} + \frac{b}{2^{n-1}},\;\; \frac{(2n + 1)a - b}{2}\right),
+  \end{equation}
+  with exact branch crossover at $\frac{a}{b} = \frac{1}{n 2^{n-1}}$. In particular, for every $n \ge 3$, $\kappa_{\BE}^{\cb}(\mathcal{L}_{Q_n}^{\Gl}(\beta))$ turns strictly negative at the \emph{exponentially high critical temperature} $\beta_c(Q_n) = -\ln(1 - 2^{-(n-2)}) \sim 2^{-(n-2)} \to 0$, while for $n = 2$ ($Q_2 = C_4$) the $1\times 1$ coherence branch drives $\kappa_{\BE}^{\cb}$ negative for $\beta > \ln 5$ and all $Q_n$ ($n \ge 2$) collapse to $-\frac{1}{2}$ as $T \to 0$.
+  \item \emph{Global exact law for complete bipartite graphs $K_{m,n}$:} For all integers $n \ge m \ge 1$ at symmetric rates $a = b = \frac{1}{2}$, globally across all $(m+n)^3$ dimensions (Lean~4 Theorems~6--8; Suite~3):
+  \begin{equation}
+  \label{eq:kmn_exact}
+    \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_{K_{m,n}}\bigr)
+    \;=\; \frac{m - n}{4} + \frac{n}{m^2 + n^2}
+    \;=\; \frac{m^3 - m^2 n + m n^2 - n^3 + 4n}{4(m^2 + n^2)}.
+  \end{equation}
+  At thermal bipartite rates ($A \to B$ rate $a$, $B \to A$ rate $b$), $M^{(w)}$ on Part~$B$ has exact eigenvalues $\frac{3an - bm}{2}$ and $\frac{bm - an}{2} + \frac{2an}{m^2 + n^2}$. Specializing \eqref{eq:kmn_exact}: (i)~balanced $K_{m,m}$ saturates Corollary~\ref{cor:regular_ceiling}(c) at $\frac{1}{2m}$; (ii)~$m = 1$ ($n = d - 1$) recovers the exact star law $S_d$ of \cite{ErikssonC17}; and (iii)~any single-vertex imbalance $K_{m, m+1}$ ($m \ge 2$) triggers immediate negative collapse: $\kappa_{\BE}^{\cb}(K_{m,m+1}) = \frac{-2m^2 + 2m + 3}{4(2m^2 + 2m + 1)} < 0$.
+  \item \emph{Global ceiling saturation for rook graphs $K_m \times K_m$ ($H(2, m)$):} For every $m \ge 2$ ($d = m^2$, $r = 2(m-1)$, $T = m - 2$, $a = b = \frac{1}{2}$), $M^{(w)}(K_m \times K_m)$ has exact $3$-level spectrum $\bigl\{\frac{m-2}{4} + \frac{1}{m^2},\; \frac{m+2}{4},\; \frac{3m}{4}\bigr\}$, proving globally across all $m^6$ dimensions (Lean~4 Theorem~9; Suite~3 for $m = 2..5$):
+  \begin{equation}
+  \label{eq:rook_exact}
+    \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_{K_m \times K_m}\bigr) \;=\; \frac{m - 2}{4} + \frac{1}{m^2}
+    \qquad (\forall\, m \ge 2).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), $Q_n$ is $n$-regular, triangle-free ($A_{N(w)} = 0$), and every pair of distinct neighbors $j \neq j' \in N(w)$ shares a unique $2$-hop vertex $k = w \oplus e_j \oplus e_{j'}$ with $m_2(w, k) = 2$. Hence the $2$-hop sum in \eqref{eq:sym_bsm} equals $\frac{1}{2}\sum_{j < j'} (e_j + e_{j'})(e_j + e_{j'})^T = \frac{n-1}{2} I_n + \frac{1}{2}(J_n - I_n)$, which cancels $\frac{n-1}{2} I_n + \frac{1}{2}(J_n - I_n)$ in \eqref{eq:sym_bsm} identically, leaving $M_{\loc}^{(w)}(Q_n) = I_n$! Subtracting the nonlocal term $\frac{1}{n}(1 - 2^{-n}) J_n$ yields eigenvalues $1$ (on $\mathbf{1}^\perp$) and $2^{-n}$ (on $\mathbf{1}$), strictly below the $1\times 1$ off-diagonal value $\frac{n}{2}$ (Lean~4 Theorem~4).
+
+For (b), every edge of $Q_n$ has $s_{xy} = ab$, so $S_x = nab$ for all $x \in \{0, 1\}^n$, hence $S_0 \Phi(Q_n) = 2^n$ independently of $(a, b)$. At $w = 0^n$, $D_0 = na$, $D_j = b + (n-1)a$ ($j \in N(0^n)$), and each of the $\binom{n}{2}$ weight-$2$ vertices $k$ satisfies $r_{0j} r_{jk} = a^2$ for its two parents $j, j'$, so \eqref{eq:bsm_master_eq} gives $4B_{2,NN} = ((2n-1)a^2 + 3ab) I_n + 2a^2(J_n - I_n)$, $2$-hop subtraction $2(n-2)a^2 I_n + 2a^2 J_n$, and Sherman--Morrison subtraction $\frac{4ab}{n}(1 - 2^{-n}) J_n$. Dividing by $4B_1 = 2a I_n$ yields $M^{(0^n)} = \frac{a + 3b}{2} I_n - \frac{2b}{n}(1 - 2^{-n}) J_n$, with eigenvalues $\frac{a+3b}{2}$ and $\frac{a-b}{2} + \frac{b}{2^{n-1}}$. For $1\times 1$ off-diagonal blocks \eqref{eq:offdiag_1x1}, minimizing $2D_{a_{\mathrm{idx}}} + D_{b_{\mathrm{idx}}} - D_{c_{\mathrm{idx}}}$ over $a_{\mathrm{idx}} \neq b_{\mathrm{idx}}$ on triangle-free $Q_n$ chooses $a_{\mathrm{idx}} = 0^n$ ($D_{0^n} = na$) and an upward edge $b_{\mathrm{idx}} \to c_{\mathrm{idx}}$ from weight $h \ge 1$ to $h+1$ ($D_{b_{\mathrm{idx}}} - D_{c_{\mathrm{idx}}} = a - b$), giving $\frac{(2n+1)a - b}{2}$ (Lean~4 Theorem~5).
+
+For (c), on $K_{m,n}$ every edge has $s_{xy} = ab$, so $S_x = nab$ ($x \in A$) and $S_y = mab$ ($y \in B$), yielding $\Phi(K_{m,n}) = \frac{m^2 + n^2}{mnab}$ and $S_w \Phi(K_{m,n}) = \frac{m^2 + n^2}{n}$ for $w \in B$. All $n - 1$ vertices of $S_2(w) = B \setminus \{w\}$ connect uniformly to all $m$ vertices of $A$, so \eqref{eq:bsm_master_eq} collapses directly to $M^{(w)} = \frac{3an - bm}{2} I_m + \bigl(b - \frac{2(n-1)a}{m} - \frac{2a}{m}(1 - \frac{n}{m^2+n^2})\bigr) J_m$, whose eigenvalues are $\frac{3an-bm}{2}$ and $\frac{bm-an}{2} + \frac{2an}{m^2+n^2}$ (Lean~4 Theorem~6). At $a = b = \frac{1}{2}$ with $n \ge m \ge 1$, Lean~4 Theorem~7 certifies that $\kappa_B = \frac{m-n}{4} + \frac{n}{m^2+n^2}$ lies below $\frac{3n-m}{4}$, below $\kappa_A = \frac{n-m}{4} + \frac{m}{m^2+n^2}$, and below $\frac{3m-n}{4}$ (which equals the minimum $1\times 1$ block $\frac{2(m/2) + m/2 - n/2}{2}$), establishing \eqref{eq:kmn_exact} globally; Lean~4 Theorem~8 proves negativity at $n = m + 1$ for all $m \ge 2$.
+
+For (d), at $w = (0, 0)$ in $K_m \times K_m$, $N(w)$ splits into row $R$ and column $C$ of size $m - 1$ each (two disjoint cliques $K_{m-1}$), while $S_2(w) = \{(i, j) : i, j \ge 1\}$ has $(m-1)^2$ vertices each with $m_2 = 2$ (one row, one column). Thus the $2$-hop subtraction equals $\frac{m-1}{2} I + \frac{1}{2}(\mathbf{1}_R \mathbf{1}_C^T + \mathbf{1}_C \mathbf{1}_R^T)$. Under $S_{m-1} \times S_{m-1} \rtimes \Z_2$, the three invariant subspaces $\mathbf{1}_R + \mathbf{1}_C$, $\mathbf{1}_R - \mathbf{1}_C$, and standard $\{(v_R, v_C) : \mathbf{1}^T v_R = \mathbf{1}^T v_C = 0\}$ are exact eigenspaces of $M^{(w)}$ with eigenvalues $\frac{m-2}{4} + \frac{1}{m^2}$ (by Corollary~\ref{cor:regular_ceiling}(b)), $\frac{m+2}{4}$, and $\frac{3m}{4}$, strictly ordered and below the $1\times 1$ bound $\frac{5m - 6}{4}$ for all $m \ge 2$ (Lean~4 Theorem~9).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_hypercube_collapse_and_d4_atlas.pdf}
+\caption{(a)~Exact thermal Glauber curvature $\kappa_{\BE}^{\cb}(\mathcal{L}_{Q_n}^{\Gl}(\beta))$ of Davies hypercubes $Q_2, \dots, Q_6$ (Theorem~\ref{thm:hypercube_bipartite_rook}(a)--(b)): exponential infinite-temperature collapse $\frac{1}{2^n}$ versus constant $+\frac{1}{2}$ for coherent $\sum_j \mathcal{L}_{K_2}^{(j)}$ and classical $\CD(\frac{1}{2}, \infty)$, exponentially high-$T$ sign change $\beta_c(Q_n) = -\ln(1 - 2^{-(n-2)}) \to 0$ ($n \ge 3$, dots), and low-$T$ $1\times 1$ coherence crossover driving even $Q_2$ negative at $\beta > \ln 5$ (squares: exact global $\Q$ certificates across all Hamming shells in Suite~2). (b)~Universal nonlocal ceiling $\frac{T}{4} + \frac{1}{|V|}$ (diamonds, Corollary~\ref{cor:regular_ceiling}) versus exact $\kappa_{\BE}^{\cb}(\mathcal{L}_G)$ across canonical regular graphs: ceiling saturation on $D_4$ ($\frac{19}{24}$), $K_m \times K_m$, $K_{2,2,2}$, and $Q_n$, versus strict $\mathbf{1}^\perp$ breaking on $A_3$ ($\frac{1}{4} < \frac{1}{3}$), $C_6$ ($0$), and Petersen ($-\frac{1}{2}$, Corollary~\ref{cor:girth5}).}
+\label{fig:fig1}
+\end{figure}
+
+\section{Exact $D_4$ Root-System Contact Graph Curvature and the Root-System Atlas}
+\label{sec:d4_atlas}
+
+Motivated by the $W(F_4)$-invariant $D_4$ lattice geometry governing $O(a^4)$-improved four-dimensional Yang--Mills renormalization-group blocking kernels \cite{ErikssonD4RG,ErikssonD4WF4}, we now compute the exact complete Bakry--\'Emery curvature of the $D_4$ root-system contact graph $\mathcal{G}(D_4)$---the $24$-vertex, $8$-regular, $96$-edge graph whose vertices are the $24$ minimal nonzero lattice vectors (roots) $\Phi(D_4) = \{\pm e_i \pm e_j : 1 \le i < j \le 4\} \subset \R^4$ with edges connecting pairs at inner product $\langle \alpha, \beta \rangle = 1$ (angle $60^\circ$).
+
+\begin{theorem}[Exact Curvature of the $D_4$ Root-System Contact Graph and Comparative Root Atlas]
+\label{thm:d4_root_atlas}
+Consider symmetric Davies generators ($r_{ij} = \frac{1}{2} A_{ij}$):
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{$D_4$ root-system contact graph ($24$ vertices, $8$-regular, $96$ edges, $T = 3$ triangles/edge):} At any root $w \in \Phi(D_4)$, the induced neighborhood $N(w)$ is isomorphic to the $3$-cube $Q_3$ ($8$ vertices, $12$ edges), and the $8\times 8$ Bochner--Sherman--Morrison matrix $M^{(w)}(D_4)$ lies identically in the Bose--Mesner algebra of $Q_3$:
+  \begin{equation}
+  \label{eq:d4_bose_mesner}
+    192\, M^{(w)}(D_4) \;=\; 649\, I_8 - 215\, A_{Q_3} + 25\, A_2 + 73\, A_3,
+  \end{equation}
+  where $A_k$ is the distance-$k$ adjacency matrix on $Q_3$. Its Krawtchouk transform yields the exact $1 + 3 + 3 + 1$ spectrum $\bigl\{\frac{19}{24},\; \frac{7}{4}\,(\times 3),\; \frac{19}{4}\,(\times 3),\; \frac{27}{4}\bigr\}$, and globally across all $24^3 = 13{,}824$ dimensions (Lean~4 Theorem~10; Suite~4 full $46\times 46$ Cartan certification):
+  \begin{equation}
+  \label{eq:d4_exact}
+    \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_{D_4}\bigr) \;=\; \frac{19}{24} \;=\; \frac{3}{4} + \frac{1}{24},
+  \end{equation}
+  saturating Corollary~\ref{cor:regular_ceiling}(b) with a large spectral gap $\frac{7}{4} - \frac{19}{24} = \frac{23}{24}$ to $\mathbf{1}^\perp$.
+  \item \emph{Comparative root-system and strongly regular atlas (Lean~4 Theorem~11; Suite~4):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \emph{Octahedron $K_{2,2,2}$ ($6v$, $4$-regular, $T = 2$):} $\operatorname{spec}(M^{(w)}) = \{\frac{2}{3}, \frac{5}{2}(\times 2), \frac{9}{2}\}$, saturating the universal ceiling at $\kappa_{\BE}^{\cb}(K_{2,2,2}) = \frac{2}{3} = \frac{2}{4} + \frac{1}{6}$.
+    \item \emph{$A_3$ root contact graph / cuboctahedron ($12v$, $4$-regular, $T = 1$):} $\operatorname{spec}(M^{(w)}) = \{\frac{1}{4}, \frac{1}{3}, \frac{5}{4}, \frac{9}{4}\}$, proving $\kappa_{\BE}^{\cb}(\mathcal{L}_{A_3}) = \frac{1}{4} < \frac{1}{3} = \frac{1}{4} + \frac{1}{12}$---an explicit triangle-rich vertex-transitive root graph whose $\mathbf{1}^\perp$ mode strictly breaks below the universal ceiling!
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), by $W(D_4)$ vertex transitivity fix $w = (-1, -1, 0, 0)$. Its $8$ neighbors are $(-1, 0, \pm 1, 0)$, $(-1, 0, 0, \pm 1)$, $(0, -1, \pm 1, 0)$, $(0, -1, 0, \pm 1)$, which biject onto the vertices $\{0, 1\}^3$ of the $3$-cube $Q_3$ via $(b_1, b_2, b_3)$ encoding which coordinate ($1$ vs.\ $2$) is $-1$, which of $(3, 4)$ is nonzero, and its sign: two neighbors have inner product $1$ iff they share two bits (Hamming distance $1$ on $Q_3$, $12$ edges, hence $T = 3$ triangles per edge at $w$). The remaining $15$ roots partition by inner product with $w$ into:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $6$ roots with $\langle k, w \rangle = 0$ (namely $(0, 0, \pm 1, \pm 1)$ and $\pm(1, -1, 0, 0)$), each adjacent to a $4$-cycle face of $Q_3$ ($m_2 = 4$);
+  \item $8$ roots with $\langle k, w \rangle = -1$ (the antipodal cube), each adjacent to a unique vertex of $Q_3$ ($m_2 = 1$); and
+  \item $1$ antipodal root $(1, 1, 0, 0)$ at graph distance $3$ ($m_2 = 0$).
+\end{itemize}
+In \eqref{eq:sym_bsm}, the nonlocal term is $-\frac{1}{8}(1 - \frac{1}{24}) J_8 = -\frac{23}{192} J_8$. Every vertex of $Q_3$ belongs to $3$ faces ($m_2 = 4$) and $1$ antipodal leaf ($m_2 = 1$), contributing $-\frac{3}{4} - 1 = -\frac{7}{4}$ to the diagonal; every edge ($d_{Q_3} = 1$) lies in $2$ faces ($-\frac{2}{4} = -\frac{1}{2}$); every face-diagonal ($d_{Q_3} = 2$) lies in $1$ face ($-\frac{1}{4}$); and antipodal pairs ($d_{Q_3} = 3$) share $0$ faces. Combining with $1 + \frac{7}{2} + \frac{3}{4} = \frac{21}{4}$ on the diagonal, $\frac{1}{2} - 1 = -\frac{1}{2}$ at $d_{Q_3} = 1$, and $\frac{1}{2}$ at $d_{Q_3} = 2, 3$ yields:
+\begin{align*}
+  c_0 &= 192\!\left(\tfrac{21}{4} - \tfrac{7}{4}\right) - 23 = 649, &
+  c_1 &= 192\!\left(-\tfrac{1}{2} - \tfrac{1}{2}\right) - 23 = -215, \\
+  c_2 &= 192\!\left(\tfrac{1}{2} - \tfrac{1}{4}\right) - 23 = 25, &
+  c_3 &= 192\!\left(\tfrac{1}{2}\right) - 23 = 73,
+\end{align*}
+proving \eqref{eq:d4_bose_mesner}. Evaluating the $Q_3$ Krawtchouk characters $(1, 3, 3, 1)$, $(1, 1, -1, -1)$, $(1, -1, -1, 1)$, $(1, -3, 3, -1)$ on $(649, -215, 25, 73)/192$ gives $\{\frac{19}{24}, \frac{7}{4}, \frac{19}{4}, \frac{27}{4}\}$ with multiplicities $1, 3, 3, 1$ (Lean~4 Theorem~10). Every active $1\times 1$ off-diagonal block \eqref{eq:offdiag_1x1} equals $4 + \frac{3}{4} = \frac{19}{4} \gg \frac{19}{24}$, establishing \eqref{eq:d4_exact} globally.
+
+For (b), on $A_3$ ($12$ roots $e_i - e_j$, $r = 4$, $T = 1$), $N(w) \cong 2 K_2$ is disconnected, and \eqref{eq:sym_bsm} gives the $\Z_2 \times \Z_2$ circulant $48 M^{(0)}(A_3)$ explicitly listed in Appendix~\ref{app:bsm_derivation}, whose Walsh--Hadamard eigenvalues are $\{\frac{1}{4}, \frac{1}{3}, \frac{5}{4}, \frac{9}{4}\}$ (Lean~4 Theorem~11; Suite~4), breaking strictly below $\frac{1}{3}$ on $\mathbf{1}^\perp$. On $K_{2,2,2}$, $N(w) \cong C_4$ and $S_2(w)$ is a single antipodal vertex ($m_2 = 4$), yielding $\{\frac{2}{3}, \frac{5}{2}(\times 2), \frac{9}{2}\}$ (Suite~4).
+\end{proof}
+
+\begin{remark}[Geometric Synergy with $D_4$ Lattice Yang--Mills RG Blocking]
+In four-dimensional lattice gauge theory, replacing the hypercubic lattice $\Z^4$ (whose $8$-vector unit coordination shell $\{\pm e_\mu\}_{\mu=1}^4$ has zero pairwise $60^\circ$ contacts, forming an edgeless triangle-free shell) with the $24$-root $D_4$ lattice shell $\mathcal{G}(D_4)$ ($8$-regular, $T = 3$ triangles per edge) eliminates leading $O(a^2)$ rotational anisotropy and drives $W(F_4)$ optical super-decoupling \cite{ErikssonD4RG,ErikssonD4WF4}. Theorem~\ref{thm:d4_root_atlas} shows that this exact triangular $D_4$ coordination shell simultaneously lifts the complete quantum Bakry--\'Emery curvature of the nearest-neighbor root-hopping Davies dynamics to $\kappa_{\BE}^{\cb}(\mathcal{L}_{D_4}) = +\frac{19}{24}$ (with a robust $\frac{23}{24}$ gap to all non-constant modes), in sharp contrast to triangle-free hypercubic graphs where Corollary~\ref{cor:regular_ceiling}(c) forces $\le |V|^{-1} \to 0$.
+\end{remark}
+
+\section{Minimal Dimension $d_{\min} = 3$ for Irreducibly Coherent Positive Hamiltonian Healing}
+\label{sec:minimal_dim}
+
+We now resolve Open Problem~2 of \cite{ErikssonC17} completely. Recall from \cite[Theorem~2.1]{ErikssonC17} that for a traceless-jump GKSL generator $(\{L_a\}_{a=1}^m, H)$, $H$ is absorbable into a purely dissipative GKSL representation ($H' = 0$) via gauge shifts $L'_a = \sum_b U_{ab} L_b + c_a I_d$ if and only if $H \in \mathcal{H}_{\gauge}(\mathcal{L}) := \spanop_{\R}\{i(z L_a^* - \bar z L_a) : a = 1..m,\; z \in \C\}$; an \emph{irreducibly coherent} Hamiltonian satisfies $H \notin \mathcal{H}_{\gauge}(\mathcal{L})$ (strictly $H \perp_{\mathrm{HS}} \mathcal{H}_{\gauge}(\mathcal{L})$ in our constructive family).
+
+\begin{theorem}[Exact Minimal Dimension $d_{\min} = 3$ for Irreducibly Coherent Positive Healing]
+\label{thm:minimal_dim_healing}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Universal $d = 2$ No-Go Theorem ($\forall\, m \ge 1$):} On $M_2(\C)$, there exists \emph{no} traceless-jump dissipator $\{L_a\}_{a=1}^m$ ($m \ge 1$) and \emph{no} irreducibly coherent Hamiltonian $H \notin \mathcal{H}_{\gauge}(\mathcal{L})$ such that $\kappa_{\BE}^{\cb}(\mathcal{L}_0) = -\infty$ while $\kappa_{\BE}^{\cb}(\mathcal{L}_H) > -\infty$ (even to finite negative curvature). Furthermore, when $\dim_{\C}\spanop\{L_a\} = 1$, \emph{no} Hermitian Hamiltonian $H \in \mathfrak{su}(2)$ whatsoever---not even gauge-reducible---can heal $\kappa_{\BE}^{\cb}(\mathcal{L}_0) = -\infty$ (Lean~4 Theorems~12--13).
+  \item \emph{Optimal $d = 3$ (qutrit) irreducibly coherent positive healing family:} On $M_3(\C)$, for any $\varepsilon \neq 0$ and $g, h > 0$, define the $5$ traceless jumps and Hermitian Hamiltonian
+  \begin{equation}
+  \label{eq:d3_family}
+    L_1 = E_{10} + \varepsilon E_{12}, \quad
+    L_2 = \sqrt{g}\, E_{10}, \quad
+    L_3 = \sqrt{g}\, E_{01}, \quad
+    L_4 = \sqrt{g}\, E_{12}, \quad
+    L_5 = \sqrt{h}\, \diag(1, 0, -1),
+  \end{equation}
+  \[
+    H_{\heal} \;:=\; \frac{\varepsilon}{2}\, i\bigl(E_{20} - E_{02}\bigr).
+  \]
+  Then:
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+    \item $H_{\heal} \neq 0$ and $\Tr(H_{\heal} G) = 0$ for every $G \in \mathcal{H}_{\gauge}(\mathcal{L})$, so $H_{\heal} \perp_{\mathrm{HS}} \mathcal{H}_{\gauge}(\mathcal{L})$ identically (Lean~4 Theorem~14);
+    \item $\kappa_{\BE}^{\cb}(\mathcal{L}_0) = \kappa_{\BE}^{\cb}(\mathcal{L}_{-H_{\heal}}) = -\infty$ for every $\varepsilon \neq 0$, whereas $[K_{+1}, L_a] \in \mathcal{S}_2(\mathcal{L})$ for all $a = 1..5$, hence $\kappa_{\BE}^{\cb}(\mathcal{L}_{+H_{\heal}}) > -\infty$ (Lean~4 Theorem~15);
+    \item $\kappa_{\BE}^{\cb}(\mathcal{L}_{+H_{\heal}}) > 0$ across a broad open parameter regime: specifically, full $27\times 27$ $\Q(i)$ Sylvester $LDL^\dagger$ certification (Suite~5) proves $\kappa_{\BE}^{\cb}(\mathcal{L}_{+H_{\heal}}) \in [\frac{198}{100}, \frac{199}{100})$ at $(\varepsilon, g, h) = (2, 4, 4)$, $[\frac{48}{100}, \frac{49}{100})$ at $(1, 4, 4)$, and $[\frac{11}{100}, \frac{12}{100})$ at $(\frac{1}{2}, 4, 4)$ (and dropping $L_2$ yields a $4$-jump qutrit family with $\kappa_{\BE}^{\cb} \in [\frac{13}{1000}, \frac{15}{1000})$ at $(\frac{1}{2}, 4, 4)$);
+    \item \emph{Arbitrarily large positive curvature in $d_{\min} = 3$:} For any $M > 0$, homogeneous rescaling $(L_a, H_{\heal}) \mapsto (\sqrt{\alpha} L_a, \alpha H_{\heal})$ with $\alpha = \lceil M \rceil + 1$ yields a $d = 3$ irreducibly coherent family with $\kappa_{\BE}^{\cb}(\mathcal{L}_0) = \kappa_{\BE}^{\cb}(\mathcal{L}_{-H}) = -\infty$ and $\kappa_{\BE}^{\cb}(\mathcal{L}_{+H}) > M$ (Lean~4 Theorem~16).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), let $V := \spanop_{\C}\{L_1, \dots, L_m\} \subset \mathfrak{sl}_2(\C)$ ($\dim_{\C} V \in \{0, 1, 2, 3\}$):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{$\dim_{\C} V = 0$:} All $L_a = 0$, so $\kappa_{\BE}^{\cb}(\mathcal{L}_0) = +\infty$ trivially.
+  \item \emph{$\dim_{\C} V = 3$:} $V = \mathfrak{sl}_2(\C)$, so $\mathcal{S}_2(\mathcal{L}) = M_2(\C)$ ($\kappa(\mathcal{L}_0) > -\infty$ already) and $\mathcal{H}_{\gauge}(\mathcal{L}) = \mathfrak{su}(2)$ (no $H \notin \mathcal{H}_{\gauge}$ exists).
+  \item \emph{$\dim_{\C} V = 2$:} Since $\dim_{\C} \spanop_{\C}\{I_2, V\} = 3$ inside $4$-dimensional $M_2(\C)$, either $\mathcal{S}_2(\mathcal{L}) = \spanop_{\C}\{I_2, V, V \cdot V\} = M_2(\C)$ (so $[K_0, L_a] \in \mathcal{S}_2(\mathcal{L})$ and $\kappa(\mathcal{L}_0) > -\infty$ already!), or $\spanop_{\C}\{I_2, V\}$ is a $3$-dimensional unital associative subalgebra of $M_2(\C)$. By Schur triangulation, the unique $3$-dimensional unital subalgebra of $M_2(\C)$ up to unitary conjugation is the upper-triangular Borel subalgebra $\mathcal{B}_2 = \spanop_{\C}\{I_2, \sigma_z, E_{01}\}$, so $V = \spanop_{\C}\{\sigma_z, E_{01}\}$. But then $\mathcal{H}_{\gauge}(V)$ contains $\sigma_z$, $E_{01}^* + E_{01} = \sigma_x$, and $i(E_{01}^* - E_{01}) = -\sigma_y$, hence $\mathcal{H}_{\gauge}(\mathcal{L}) = \mathfrak{su}(2)$ (Lean~4 Theorem~13), leaving zero irreducible complement! (Complementarily, if $\dim_{\R}\mathcal{H}_{\gauge}(V) = 2$, then $V$ is unitarily conjugate to $\spanop_{\C}\{E_{01}, E_{10}\}$, where $L_a^* L_a$ is strictly diagonal for all $a$, so $[K_0, L_a] \in V \subset \mathcal{S}_2(\mathcal{L})$ and $\kappa(\mathcal{L}_0) > -\infty$ already!)
+  \item \emph{$\dim_{\C} V = 1$:} Combining all proportional jumps into a single traceless jump $L$, multiplying by a phase $e^{i\phi}$ (which leaves $\mathcal{L}$ invariant), and applying Schur triangulation reduces $L$ to $L = a\sigma_z + b E_{01}$ with $a, b \ge 0$. If $a = 0$ (nilpotent) or $b = 0$ (normal), then $[L^* L, L] \in \spanop_{\C}\{L\}$ and $\kappa(\mathcal{L}_0) > -\infty$ already. For $a > 0, b > 0$, we have $L^2 = a^2 I_2$, so $\mathcal{S}_2(\mathcal{L}) = \spanop_{\C}\{I_2, L\}$. For an \emph{arbitrary} Hermitian $H = x\sigma_x + y\sigma_y + z\sigma_z$ ($x, y, z \in \R$), direct multiplication of $K_H = \frac{1}{2} L^* L + iH$ gives
+  \[
+    2[K_H, L]_{1,0} = (2a^2 b - 4ay) + i(4ax), \qquad
+    2[K_H, L]_{0,0} = (2by - ab^2) - i(2bx),
+  \]
+  \[
+    2[K_H, L]_{0,1} = (-2a^2 b - 4ay - b^3) + i(-4ax + 4bz).
+  \]
+  Since $\Tr([K_H, L]) = \Tr(L) = 0$, membership $[K_H, L] \in \spanop_{\C}\{I_2, L\}$ forces $[K_H, L] = c L$ ($c \in \C$). Vanishing of $[K_H, L]_{1,0}$ requires $x = 0$ and $2y = ab$; substituting into $[K_H, L]_{0,0}$ forces $2by - ab^2 = 0$, hence $c = 0$ and $[K_H, L] = 0$. But then $\operatorname{Re}(2[K_H, L]_{0,1}) = -4a^2 b - b^3 < 0 \neq 0$, a contradiction for every $(x, y, z) \in \R^3$ (Lean~4 Theorem~12; Suite~5 $8\times 8$ cross-check)!
+\end{itemize}
+
+For (b), every jump $L_1, \dots, L_5$ and its adjoint has $(0, 2)$ and $(2, 0)$ entries identically zero, whereas $H_{\heal} = \frac{\varepsilon}{2}i(E_{20} - E_{02})$ is supported solely on $(0, 2)$ and $(2, 0)$, proving $\Tr(H_{\heal} G) = 0$ for all $10$ generators of $\mathcal{H}_{\gauge}(\mathcal{L})$ (Lean~4 Theorem~14). Computing $K_s := \frac{1}{2}\sum_{a=1}^5 L_a^* L_a + i s H_{\heal}$ ($s \in \{0, +1, -1\}$) gives
+\[
+  K_s \;=\; \begin{pmatrix}
+    \frac{1 + g + h}{2} & 0 & \frac{1 + s}{2}\varepsilon \\
+    0 & \frac{g}{2} & 0 \\
+    \frac{1 - s}{2}\varepsilon & 0 & \frac{\varepsilon^2 + g + h}{2}
+  \end{pmatrix}.
+\]
+Meanwhile, $\mathcal{S}_2(\mathcal{L}) = \spanop_{\C}\{I_3, E_{10}, E_{01}, E_{12}, E_{00}, E_{11}, E_{02}\}$ coincides with the $7$-dimensional parabolic subalgebra $\mathcal{P}_3 := \{M \in M_3(\C) : M_{2,0} = M_{2,1} = 0\}$ (closed under multiplication since $(AB)_{2,j} = A_{2,2} B_{2,j} = 0$ for $j \in \{0, 1\}$ whenever $A, B \in \mathcal{P}_3$). At $s = +1$, $(K_{+1})_{2,0} = 0$, so $K_{+1} \in \mathcal{P}_3$ and hence $[K_{+1}, L_a] \in \mathcal{P}_3 = \mathcal{S}_2(\mathcal{L})$ for all $a = 1..5$, guaranteeing $\kappa_{\BE}^{\cb}(\mathcal{L}_{+1}) > -\infty$ by \cite[Theorem~3.1]{ErikssonC16}. At $s \in \{0, -1\}$, $(K_s)_{2,0} = \frac{1-s}{2}\varepsilon \neq 0$ produces $[K_s, L_5]_{2,0} = (1 - s)\varepsilon\sqrt{h} \neq 0$ and $[K_s, L_3]_{2,1} = \frac{1-s}{2}\varepsilon\sqrt{g} \neq 0$ outside $\mathcal{P}_3 = \mathcal{S}_2(\mathcal{L})$, forcing $\kappa_{\BE}^{\cb}(\mathcal{L}_0) = \kappa_{\BE}^{\cb}(\mathcal{L}_{-1}) = -\infty$ (Lean~4 Theorem~15). Parts (iii) and (iv) follow from the exact full $27\times 27$ $\Q(i)$ Sylvester $LDL^\dagger$ certificates of Suite~5 (Figure~\ref{fig:fig2}(b)) and homogeneous scaling (Lean~4 Theorem~16).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_bipartite_kmn_and_d3_minimal_healing.pdf}
+\caption{(a)~Exact global complete bipartite curvature $\kappa_{\BE}^{\cb}(\mathcal{L}_{K_{m,n}}) = \frac{m-n}{4} + \frac{n}{m^2+n^2}$ ($n \ge m$, Theorem~\ref{thm:hypercube_bipartite_rook}(c)): the balanced ridge $K_{m,m}$ decays along $\frac{1}{2m}$, while any single-vertex imbalance $K_{m,m+1}$ ($m \ge 2$) flips strictly negative immediately. (b)~Minimal dimension $d_{\min} = 3$ irreducibly coherent positive healing (Theorem~\ref{thm:minimal_dim_healing}(b)): exact $5$-jump and $4$-jump qutrit curves $\kappa_{\BE}^{\cb}(\mathcal{L}_{+H_{\heal}}(\varepsilon)) > 0$ with $H_{\heal} \perp_{\mathrm{HS}} \mathcal{H}_{\gauge}(\mathcal{L})$ and $\kappa(\mathcal{L}_0) = \kappa(\mathcal{L}_{-H_{\heal}}) = -\infty$ (dots/square: full $27\times 27$ $\Q(i)$ Sylvester $LDL^\dagger$ certificates in Suite~5).}
+\label{fig:fig2}
+\end{figure}
+
+\section{Dual Machine Verification and Open Problems}
+\label{sec:verification}
+
+All algebraic identities, global spectrum reductions, and finite-dimensional exact certificates are verified by two independent layers in the companion MIT repository (\url{https://github.com/lluiseriksson/nonlocal-bochner-davies-d4-minimal-healing}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Layer 1 (Lean~4.36.0, \texttt{Init}-only):} \path{lean/NonlocalBochnerDaviesD4MinimalHealing.lean} compiles cleanly under \texttt{lean -DwarningAsError=true} with zero Mathlib imports, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms, formalizing all 16 all-parameter theorems spanning Sections~\ref{sec:bsm}--\ref{sec:minimal_dim} (Table~\ref{tab:verification_boundary}).
+  \item \textbf{Layer 2 (Zero-float $\Q(i)$ verification):} \path{verify/verify_zero_float.py} (audited \path{ZERO_FLOAT_AST_CLEAN}, pure standard library) runs 5 exact suites over $\Q$ and $\Q(i)$---matching full Cartan Schur complements against Theorem~\ref{thm:bsm_master} entrywise across $P_4, C_{5..7}$, Petersen, $Q_{1..4}$, $K_{m,n}$, $K_m \times K_m$, $K_{2,2,2}$, $A_3$, and the full $46\times 46$ $D_4$ root block, plus full $27\times 27$ $\Q(i)$ $LDL^\dagger$ brackets for $d_{\min} = 3$ minimal positive healing and $8\times 8$ $d = 2$ no-go checks---producing \path{verify/c18_exact_certificate.json} with deterministic digest
+  \begin{center}
+    \scriptsize\texttt{master\_sha256: db99cfa8a7c26af00c9b3bc90144482829a18590d17fca7abd1988ed3f6929b8}
+  \end{center}
+\end{enumerate}
+
+\paragraph{Open Problems.}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Global equality for thermal Glauber hypercubes $Q_n(a, b)$ ($n \ge 5$):} Theorem~\ref{thm:hypercube_bipartite_rook}(b) proves the exact upper bound $\kappa_{\BE}^{\cb}(\mathcal{L}_{Q_n}^{\Gl}(a, b)) \le \min\bigl(\frac{a-b}{2} + \frac{b}{2^{n-1}},\, \frac{(2n+1)a-b}{2}\bigr)$ for all $n \ge 2$ and certifies global equality across all Hamming shells for $Q_2, Q_3, Q_4$ in Suite~2. Does $\lambda_{\min}(M^{(w)}) \ge \kappa^{(0)}(Q_n; a, b)$ hold for every interior Hamming shell $1 \le |w| \le n$ and every $n \ge 5$?
+  \item \emph{Classification of ceiling-saturating vs.\ $\mathbf{1}^\perp$-breaking vertex-transitive graphs:} Theorem~\ref{thm:d4_root_atlas} shows that $D_4$ ($T = 3$), $K_{2,2,2}$ ($T = 2$), $K_m \times K_m$ ($T = m-2$), and $Q_n$ ($T = 0$) saturate Corollary~\ref{cor:regular_ceiling}(b), whereas $A_3$ ($T = 1$) and every girth-$\ge 5$ graph break strictly below on $\mathbf{1}^\perp$. What exact spectral-combinatorial condition on $(N(w), S_2(w))$ characterizes ceiling saturation for all root-system contact graphs ($A_n, D_n, E_6, E_7, E_8$)?
+  \item \emph{Minimal jump count $m_{\min}$ in $d_{\min} = 3$:} Theorem~\ref{thm:minimal_dim_healing}(b) achieves irreducibly coherent positive healing in $d = 3$ with $m = 5$ and $m = 4$ jumps (while our $3$-jump trial failed closure). Is $m_{\min} = 4$ sharp for strictly positive irreducible healing in $d = 3$, or does a $3$-jump qutrit family exist?
+\end{enumerate}
+
+\appendix
+\section{First-Principles Derivation of the Shifted-Basis Matrix Entries and Explicit Root-System Matrices}
+\label{app:bsm_derivation}
+
+\paragraph{Derivation of \eqref{eq:bsm_u_block}--\eqref{eq:bsm_v_off} for arbitrary weighted directed Davies graphs.}
+For $\mathcal{L}_R$ in \eqref{eq:davies_def} on basis operators $E_{pq}$, $\mathcal{L}_R(E_{wj}) = -\frac{D_w + D_j}{2} E_{wj}$ ($j \neq w$) and $\mathcal{L}_R(E_{jj}) = \sum_{x \neq j} r_{xj} E_{xx} - D_j E_{jj}$. Evaluating $2\Gamma(X, Y) = \mathcal{L}_R(X^* Y) - \mathcal{L}_R(X^*) Y - X^* \mathcal{L}_R(Y)$ on the elementary pairs $(E_{wj}, e_j)$ and $(E_{jj}, e_w)$ gives:
+\begin{align*}
+  4\Gamma(E_{wj}, E_{wk})_{j, k} &= 2 D_w, &
+  4\Gamma(E_{wj}, E_{kk})_{j, w} &= -2 r_{wk}, &
+  4\Gamma(E_{jj}, E_{kk})_{w, w} &= 2 r_{wj} \delta_{jk} \qquad (j, k \neq w),
+\end{align*}
+with $4\Gamma(E_{ww}, E_{ww})_{w, w} = 2 D_w$ and $4\Gamma(E_{ww}, E_{jj})_{w, w} = -2 r_{wj}$. Passing to the shifted basis $\tilde u_j = E_{wj} \otimes e_j - E_{ww} \otimes e_w$ and $v_j = E_{jj} \otimes e_w$ cancels every off-diagonal and $\tilde u$-block entry of $4B_1^{(w)}$ identically, leaving $4 B_1^{(w)} = \diag(0, \dots, 0;\; 2 r_{wj})$.
+
+For $4\Gamma_2(X, Y) = 2\mathcal{L}_R(\Gamma(X, Y)) - 2\Gamma(\mathcal{L}_R(X), Y) - 2\Gamma(X, \mathcal{L}_R(Y))$, direct substitution into the elementary pairings gives, for $j \neq k$ in $V \setminus \{w\}$:
+\begin{align*}
+  4\Gamma_2(E_{wj}, E_{wk})_{j, k} &= D_w^2 \quad (j \neq k), &
+  4\Gamma_2(E_{wj}, E_{wj})_{j, j} &= D_w^2 + S_j, \\
+  4\Gamma_2(E_{wj}, E_{ww})_{j, w} &= D_w^2 + S_w, &
+  4\Gamma_2(E_{ww}, E_{ww})_{w, w} &= D_w^2 + 3 S_w, \\
+  4\Gamma_2(E_{wj}, E_{kk})_{j, w} &= -r_{wk}(D_w + D_k) + \sum_{x \neq k} r_{wx} r_{xk}, \\
+  4\Gamma_2(E_{ww}, E_{kk})_{w, w} &= -r_{wk}(D_w + D_k) + \sum_{x \neq k} r_{wx} r_{xk} - 2 r_{wk} r_{kw},
+\end{align*}
+and subtracting $(E_{ww}, e_w)$ yields $4B_2[\tilde u_j, \tilde u_k] = (D_w^2 + \delta_{jk} S_j) - (D_w^2 + S_w) - (D_w^2 + S_w) + (D_w^2 + 3 S_w) = S_w + \delta_{jk} S_j$ and $4B_2[\tilde u_j, v_k] = 2 r_{wk} r_{kw} = 2 s_{wk}$ identically! Evaluating $4\Gamma_2(E_{jj}, E_{kk})_{w,w}$ directly yields \eqref{eq:bsm_v_diag} and \eqref{eq:bsm_v_off}, which are independently cross-checked entrywise against exact un-reduced $(2d-2)\times(2d-2)$ Cartan Schur complements across Suites~1--4.
+
+\paragraph{Explicit $4\times 4$ matrix for the $A_3$ cuboctahedron (Theorem~\ref{thm:d4_root_atlas}(b)).}
+Ordering the $4$ neighbors of $e_1 - e_2$ in $A_3$ as $(e_1 - e_3,\, e_3 - e_2,\, e_1 - e_4,\, e_4 - e_2)$ (forming $2 K_2$ with edges $\{1,2\}$ and $\{3,4\}$), \eqref{eq:sym_bsm} gives
+\[
+  48\, M^{(0)}(A_3) \;=\; \begin{pmatrix}
+    49 & -35 & 13 & -11 \\
+    -35 & 49 & -11 & 13 \\
+    13 & -11 & 49 & -35 \\
+    -11 & 13 & -35 & 49
+  \end{pmatrix},
+\]
+whose $\Z_2 \times \Z_2$ Walsh--Hadamard eigenvectors $(1, 1, 1, 1)^T$, $(1, 1, -1, -1)^T$, $(1, -1, 1, -1)^T$, and $(1, -1, -1, 1)^T$ have exact eigenvalues $\frac{16}{48} = \frac{1}{3}$, $\frac{12}{48} = \frac{1}{4}$, $\frac{108}{48} = \frac{9}{4}$, and $\frac{60}{48} = \frac{5}{4}$ (Lean~4 Theorem~11; Suite~4).
+
+\begin{thebibliography}{10}
+\bibitem{BakryEmery1985}
+D.~Bakry and M.~\'Emery, \emph{Diffusions hypercontractives}, S\'eminaire de Probabilit\'es XIX, Lecture Notes in Math.\ 1123, Springer (1985), 177--206.
+
+\bibitem{ErbarMaas2012}
+M.~Erbar and J.~Maas, \emph{Ricci curvature of finite Markov chains via convexity of the entropy}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{206} (2012), 997--1038.
+
+\bibitem{CarlenMaas2017}
+E.~A. Carlen and J.~Maas, \emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance}, J.\ Funct.\ Anal.\ \textbf{273} (2017), 1810--1869.
+
+\bibitem{GaoJungeLaRacuente2020}
+L.~Gao, M.~Junge, and N.~LaRacuente, \emph{Fisher information and logarithmic Sobolev inequality for matrix-valued functions}, Ann.\ Henri Poincar\'e \textbf{21} (2020), 3409--3478.
+
+\bibitem{WirthZhang2021}
+M.~Wirth and H.~Zhang, \emph{Complete gradient estimates of quantum Markov semigroups}, Commun.\ Math.\ Phys.\ \textbf{387} (2021), 761--791.
+
+\bibitem{BrannanGaoJunge2022}
+M.~Brannan, L.~Gao, and M.~Junge, \emph{Complete logarithmic Sobolev inequalities via Ricci curvature bounded below}, Adv.\ Math.\ \textbf{394} (2022), 108129.
+
+\bibitem{ErikssonC15}
+L.~Eriksson, \emph{Exact Spectral Classification of Complete Bakry--\'Emery Curvature for Quantum Markov Semigroups}, AIRR \texttt{ARR-2026-66QFBXGVM58MPV18} v1 (2026), \url{https://airr.science/papers/ARR-2026-66QFBXGVM58MPV18/}.
+
+\bibitem{ErikssonC16}
+L.~Eriksson, \emph{Universal Non-Hermitian GKSL Commutator-Closure Criterion, Coherent Hamiltonian Healing, Exact Bohr--RWA Invariance, Thermal Spin-$j$ Curvature, and the Davies Thermal Sign-Change \& Connectivity Paradox}, AIRR \texttt{ARR-2026-6SB2173Z9888AVC0} v1 (2026), \url{https://airr.science/papers/ARR-2026-6SB2173Z9888AVC0/}.
+
+\bibitem{ErikssonC17}
+L.~Eriksson, \emph{Irreducibly Coherent Positive Hamiltonian Healing, Exact Dimensional Phase Transitions of Davies Path/Cycle/Star Curvature, and the KMS Entropic--Bakry--\'Emery Thermal Sign-Chasm}, AIRR \texttt{ARR-2026-6MT5W3ZHWR807SHW} v1 (2026), \url{https://airr.science/papers/ARR-2026-6MT5W3ZHWR807SHW/}.
+
+\bibitem{ErikssonD4RG}
+L.~Eriksson, \emph{Anisotropic $D_4$ $Q_{\mathrm{OS}}$ Renormalization-Group Blocking Kernel for Lattice Yang--Mills Theory}, AIRR \texttt{ARR-2026-6MV7WB72BQ88N8AJ} v1 (2026), \url{https://airr.science/papers/ARR-2026-6MV7WB72BQ88N8AJ/}.
+
+\bibitem{ErikssonD4WF4}
+L.~Eriksson, \emph{$W(F_4)$ Optical Super-Decoupling and $O(a^4)$ Resolution on the $D_4$ Lattice}, AIRR \texttt{ARR-2026-4342F6H37V88P8B8} v1 (2026), \url{https://airr.science/papers/ARR-2026-4342F6H37V88P8B8/}.
+\end{thebibliography}
+
+\end{document}
